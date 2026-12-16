@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>C-封闭性</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h2 id="封闭性">封闭性</h2>
+<p>求导运算对多项式，指数，三角函数封闭，且对多项式×指数、多项式×三角函数、指数×三角函数、指数×多项式×三角函数这种复合类型也封闭</p>
+<p>我们先证明这四种复合类型对求导是封闭的并推导出待定系数法怎么设这些形式的特解：</p>
+<ul>
+<li><p>多项式×指数：<br />
+设多项式最高次数为 <span class="math inline">\(m\)</span>，指数形式为
+<span class="math inline">\(e^{\lambda x}\)</span>，则设 <span
+class="math inline">\(y^*=(a_mx^m+\cdots+a_1x+a_0)\cdot e^{\lambda
+x}\)</span><br />
+<span class="math inline">\({y^*}&#39;=(ma_mx^{m-1}+\cdots+a_1)\cdot
+e^{\lambda x}+\lambda (a_mx^m+\cdots+a_1x+a_0)\cdot e^{\lambda
+x}\)</span><br />
+也就是说 <span class="math inline">\(y^*\)</span> 求导后的 <span
+class="math inline">\({y^*}&#39;\)</span>
+仍然是多项式×指数这一形式，多项式的最高次数可能变，但还是多项式<br />
+如果二阶常系数线性微分方程，其中 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式:<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=P(x)e^{\lambda
+x}\]</span><br />
+由于系数都是常数，且 <span class="math inline">\(P(x)e^{\lambda
+x}\)</span> 是多项式×指数。那么 <span
+class="math inline">\(y^*,{y^*}&#39;,{y^*}&#39;&#39;\)</span> 也一定是
+多项式×指数的形式<br />
+设 <span class="math inline">\(y^*=Q(x)e^{\lambda x}\)</span> （<span
+class="math inline">\(Q(x)\)</span> 是个次数待定的多项式），则：<br />
+<span class="math display">\[\begin{aligned}
+      {y^*}&#39;&amp;=Q&#39;(x)e^{\lambda x}+\lambda Q(x)e^{\lambda x}
+\\
+      {y^*}&#39;&#39;&amp;=Q&#39;&#39;(x)e^{\lambda x}+2\lambda
+Q&#39;(x)e^{\lambda x}+\lambda^2 Q(x)e^{\lambda x}
+  \end{aligned}\]</span><br />
+代入原方程，则：<br />
+<span class="math display">\[Q&#39;&#39;(x) + (2\lambda+a)Q&#39;(x) +
+(\lambda^2+a\lambda+b)Q(x)=P(x)\]</span></p>
+<ul>
+<li>若 <span class="math inline">\(\lambda\)</span> 不是特征根，则 <span
+class="math inline">\(\lambda^2+a\lambda+b \neq 0\)</span>，那么 <span
+class="math inline">\(P(x)\)</span> 就和 <span
+class="math inline">\(Q(x)\)</span> 是同次多项式，由于 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式，那么 <span
+class="math inline">\(Q(x)\)</span> 也是 <span
+class="math inline">\(m\)</span> 次多项式</li>
+<li>若 <span class="math inline">\(\lambda\)</span> 是一重特征根，则
+<span class="math inline">\(\lambda^2+a\lambda+b=0\)</span>，<span
+class="math inline">\(2\lambda+a \neq 0\)</span>，那么 <span
+class="math inline">\(P(x)\)</span> 就和 <span
+class="math inline">\(Q&#39;(x)\)</span> 是同次多项式，由于 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式，那么 <span
+class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m+1\)</span> 次多项式</li>
+<li>若 <span class="math inline">\(\lambda\)</span> 是二重特征根，则
+<span class="math inline">\(\lambda^2+a\lambda+b=0\)</span>，<span
+class="math inline">\(2\lambda+a=0\)</span>，那么 <span
+class="math inline">\(P(x)\)</span> 就和 <span
+class="math inline">\(Q&#39;&#39;(x)\)</span> 是同次多项式，由于 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式，那么 <span
+class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m+2\)</span> 次多项式</li>
+</ul>
+<blockquote>
+<p>实际上是特征根时，只要乘上 <span class="math inline">\(x^k\)</span>
+（<span class="math inline">\(k\)</span>
+是特征根重数）即可，不必待定完整的 <span
+class="math inline">\(m+k\)</span> 次多项式（所谓的特征根重数就是 <span
+class="math inline">\(\lambda\)</span>
+是特征根相同的个数，如果特征根有一个根和 <span
+class="math inline">\(\lambda\)</span> 相同，特征根重数就是 <span
+class="math inline">\(1\)</span>，有两个相同重数就是 <span
+class="math inline">\(2\)</span>，一个都不相同就是 <span
+class="math inline">\(0\)</span>）<br />
+为什么呢？思考一下，因为 <span class="math inline">\(\lambda\)</span> 是
+<span class="math inline">\(k\)</span> 重特征根，那么齐次通解一定会有
+<span class="math inline">\(C_1e^{\lambda x}+\cdots+C_kx^{k-1}e^{\lambda
+x}\)</span>，如一重特征根，齐次通解中一定有 <span
+class="math inline">\(C_1e^{\lambda
+x}\)</span>，二重特征根，齐次通解中一定有 <span
+class="math inline">\(C_1e^{\lambda x}+C_2xe^{\lambda
+x}\)</span>。<br />
+如果待定完整的 <span class="math inline">\(m+k\)</span>
+次多项式，实际上低于 <span class="math inline">\(k\)</span>
+次的项都是齐次解，会被任意常数吸收。<br />
+比如是一重特征根，齐次通解有 <span class="math inline">\(C_1e^{\lambda
+x}\)</span>，待定 <span class="math inline">\(m+1\)</span>
+次多项式时，<span
+class="math inline">\(y^*=(a_{m+1}x^{m+1}+\cdots+a_1x+a_0)e^{\lambda
+x}=(a_{m+1}x^{m+1}+\cdots+a_1x)e^{\lambda x}+a_0e^{\lambda
+x}\)</span>，<span class="math inline">\(a_0e^{\lambda x}\)</span>
+实际上就是齐次解，会被任意常数吸收，所以没必要待定出来，所以只要待定
+<span class="math inline">\(y^*=x^kQ(x)e^{\lambda x}\)</span> （<span
+class="math inline">\(k\)</span> 是特征根重数，<span
+class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式）</p>
+</blockquote></li>
+<li><p>多项式×三角函数：<br />
+可以利用欧拉公式把三角函数变成复指数，然后就可以化归为第一种形式：多项式×指数了。<br />
+如果非齐次项是 <span class="math inline">\(P(x)\sin{\beta x}\)</span> 或
+<span class="math inline">\(P(x)\cos{\beta
+x}\)</span>，那么只要先求这个方程对应的复方程 <span
+class="math inline">\(P(x)e^{i\beta x}\)</span>
+的特解，再根据是正弦还是余弦，求特解的虚部还是实部</p>
+<blockquote>
+<p>为什么能取实部、虚部？<br />
+方程 <span class="math inline">\(y&#39;&#39;+ay&#39;+by=P(x)\cos \beta
+x\)</span> 或 <span
+class="math inline">\(y&#39;&#39;+ay&#39;+by=P(x)\sin \beta x\)</span>
+是<strong>实系数</strong>的：左边只对函数求导、乘常数、相加，不含复数，是实系数线性运算<br />
+对任意复数 <span
+class="math inline">\(Y=u+iv\)</span>，利用线性性，可以让实系数线性算子
+<span class="math inline">\(L\)</span> 作用时实部与虚部分开：<br />
+<span
+class="math display">\[L(Y)=L(u+iv)=L(u)+L(iv)=L(u)+i\,L(v)\]</span><br />
+对 <span class="math inline">\(L(Y)\)</span> 取实部实际就是对 <span
+class="math inline">\(L(u)+i\,L(v)\)</span> 取实部，右边的实部就是 <span
+class="math inline">\(L(u)\)</span>，其中 <span
+class="math inline">\(u\)</span> 就是 <span
+class="math inline">\(Y\)</span> 的实部 ，即 <span
+class="math inline">\(\operatorname{Re}(L(Y))=L(\operatorname{Re}Y)\)</span><br />
+也就是<strong>先被算子作用再取实部，等于先取实部再被算子作用</strong>：<br />
+<span
+class="math display">\[\operatorname{Re}(L(Y))=L(\operatorname{Re}Y)\]</span><br />
+虚部同理<br />
+<span
+class="math display">\[\operatorname{Im}(L(Y))=L(\operatorname{Im}Y)\]</span><br />
+复方程右边的 <span class="math inline">\(P(x)e^{i\beta x}=P(x)(\cos
+\beta x+i\sin \beta x)\)</span>，实部是 <span
+class="math inline">\(P(x)\cos \beta x\)</span>、虚部是 <span
+class="math inline">\(P(x)\sin \beta x\)</span>。两边取实部：<br />
+<span
+class="math display">\[L(\operatorname{Re}Y)=\operatorname{Re}(P(x) e^{i
+\beta x})=P(x)\cos \beta x\]</span><br />
+这就是原 <span class="math inline">\(\cos\)</span> 型方程，所以 <span
+class="math inline">\(\operatorname{Re}Y\)</span> 是它的特解。<br />
+取虚部同理得 <span class="math inline">\(L(\operatorname{Im}Y)=P(x)\sin
+\beta x\)</span>。<br />
+取实部对应 <span class="math inline">\(\cos\)</span> 型、取虚部对应
+<span class="math inline">\(\sin\)</span>
+型，来自实系数线性算子作用与取实部、取虚部可交换。</p>
+</blockquote>
+<p>对实多项式×复指数来说，第一种形式的结论也适用。只不过对应的封闭族是复多项式×复指数，因为实多项式×复指数对求导并不封闭，求导后，多项式的系数就是复数，变成复多项式了，所以对应的特解应该设成复多项式×复指数。</p>
+<p>对于二阶常系数非齐次线性微分方程，其中 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实系数多项式<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=P(x)\cos \beta
+x\]</span><br />
+对应的复方程是：<br />
+<span class="math display">\[Y&#39;&#39;+aY&#39;+bY=P(x)e^{i\beta
+x}\]</span><br />
+根据封闭性，设 <span class="math inline">\(Y^*=Q(x)e^{i\beta x}\)</span>
+（<span class="math inline">\(Q(x)\)</span>
+是次数待定的复多项式，把实多项式和虚多项式分离，<span
+class="math inline">\(Q(x)=U(x)+iV(x)\)</span>，<span
+class="math inline">\(U(x),V(x)\)</span> 都是和 <span
+class="math inline">\(Q(x)\)</span> 同次的实多项式）<br />
+<span class="math display">\[\begin{aligned}
+  Y^* &amp;= e^{i\beta x} Q(x) \\
+  &amp;= (\cos\beta x + i\sin\beta x)(U(x) + i V(x)) \\
+  &amp;= (U(x) \cos\beta x - V(x) \sin\beta x)+i(U(x) \sin\beta x + V(x)
+\cos\beta x)
+  \end{aligned}\]</span><br />
+原方程是 <span class="math inline">\(\cos \beta
+x\)</span>，那么取复特解的实部，若原方程是 <span
+class="math inline">\(\sin \beta x\)</span>，那么取复特解的虚部</p>
+<p>形式二同样要考虑是否是特征根，只不过要考虑的是 <span
+class="math inline">\(i\beta\)</span> 是不是特征根（因为此时的 <span
+class="math inline">\(\lambda\)</span> 是复指数的 <span
+class="math inline">\(\lambda\)</span> 了）</p>
+<ul>
+<li>如果 <span class="math inline">\(i\beta\)</span> 不是特征根，那么
+<span class="math inline">\(P(x)\)</span> 与 <span
+class="math inline">\(Q(x)\)</span> 是同次的，<span
+class="math inline">\(U(x),V(x)\)</span> 是 <span
+class="math inline">\(m\)</span>
+次实多项式，因此原方程的特解形式应该是两个 <span
+class="math inline">\(m\)</span>
+次多项式分别和正余弦相乘再相加，这两个多项式就用 <span
+class="math inline">\(u(x),v(x)\)</span> 表示<br />
+那么只要待定 <span class="math inline">\(y^*=u(x)\cos \beta x+v(x) \sin
+\beta x\)</span>（<span class="math inline">\(u(x),v(x)\)</span> 是
+<span class="math inline">\(m\)</span> 次的实多项式）</li>
+<li>如果 <span class="math inline">\(i\beta\)</span>
+是特征根，那么就待定 <span class="math inline">\(y^*=x(u(x)\cos \beta
+x+v(x) \sin \beta x)\)</span>（<span
+class="math inline">\(u(x),v(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实多项式）</li>
+</ul>
+<blockquote>
+<p>因为实系数的特征方程的特征根如果是复数，那么总是成对出现，对于二阶来说，不可能有二重的，所以只有乘
+<span class="math inline">\(x\)</span> 的</p>
+</blockquote></li>
+<li><p>指数×三角函数：<br />
+可以利用欧拉公式把三角函数变成复指数，然后就可以化归为第一种形式：多项式×指数了。<br />
+如果非齐次项是 <span class="math inline">\(e^{\lambda x}\cos \beta
+x\)</span> 或 <span class="math inline">\(e^{\lambda x}\sin \beta
+x\)</span>，对应复方程的非齐次项是 <span
+class="math inline">\(e^{(\lambda+i\beta)x}\)</span>，这里的多项式是常数
+<span class="math inline">\(1\)</span></p>
+<p>对于实常数×复指数来说，第一种形式的结论也适用。只不过对应的封闭族是复常数×复指数，因为实常数×复指数对求导并不封闭，求导后，常数就是复数，所以对应的特解应该设成复常数×复指数。</p>
+<p>对于二阶常系数非齐次线性微分方程<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=e^{\lambda x}\cos
+\beta x\]</span><br />
+对应的复方程是：<br />
+<span
+class="math display">\[Y&#39;&#39;+aY&#39;+bY=e^{(\lambda+i\beta)x}\]</span><br />
+根据封闭性，设 <span
+class="math inline">\(Y^*=De^{(\lambda+i\beta)x}\)</span>（<span
+class="math inline">\(D\)</span> 是复常数，可写成 <span
+class="math inline">\(D=D_1+iD_2\)</span>）<br />
+<span class="math display">\[\begin{aligned}
+  Y^*&amp;=De^{(\lambda+i\beta)x} \\
+  &amp;=(D_1 + i D_2) e^{\lambda x}(\cos\beta x + i\sin\beta x) \\
+  &amp;= e^{\lambda x}\big[ (D_1\cos\beta x - D_2\sin\beta x) +
+i\,(D_1\sin\beta x + D_2\cos\beta x) \big]
+  \end{aligned}\]</span><br />
+原方程是 <span class="math inline">\(\cos \beta
+x\)</span>，那么取复特解的实部，若原方程是 <span
+class="math inline">\(\sin \beta x\)</span>，那么取复特解的虚部</p>
+<p>形式三同样要考虑是否是特征根，只不过要考虑的是 <span
+class="math inline">\(\lambda+i\beta\)</span> 是不是特征根。</p>
+<ul>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+不是特征根，那么待定 <span class="math inline">\(y^*=(d_1 \cos \beta
+x+d_2 \sin \beta x)e^{\lambda x}\)</span></li>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+是特征根，那么待定 <span class="math inline">\(y^*=x(d_1 \cos \beta
+x+d_2 \sin \beta x)e^{\lambda x}\)</span></li>
+</ul></li>
+<li><p>指数×多项式×三角函数：<br />
+可以利用欧拉公式把三角函数变成复指数，然后就可以化归为第一种形式：多项式×指数了。<br />
+如果非齐次项是 <span class="math inline">\(P(x)e^{\lambda x}\cos \beta
+x\)</span> 或 <span class="math inline">\(P(x)e^{\lambda x}\sin \beta
+x\)</span>，对应复方程的非齐次项是 <span
+class="math inline">\(P(x)e^{(\lambda+i\beta)x}\)</span></p>
+<p>实多项式×复指数不封闭，特解设复多项式×复指数。</p>
+<p>对于二阶常系数非齐次线性微分方程，其中 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实系数多项式<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=P(x)e^{\lambda
+x}\cos \beta x\]</span><br />
+对应的复方程是：<br />
+<span
+class="math display">\[Y&#39;&#39;+aY&#39;+bY=P(x)e^{(\lambda+i\beta)x}\]</span><br />
+根据封闭性，设 <span class="math inline">\(Y^*=Q(x)e^{(\lambda+i\beta)
+x}\)</span> （<span class="math inline">\(Q(x)\)</span>
+是次数待定的复多项式，把实多项式和虚多项式分离，<span
+class="math inline">\(Q(x)=U(x)+iV(x)\)</span>，<span
+class="math inline">\(U(x),V(x)\)</span> 都是和 <span
+class="math inline">\(Q(x)\)</span> 同次的实多项式）<br />
+<span class="math display">\[\begin{aligned}
+  Y^* &amp;= e^{(\lambda+i\beta) x} Q(x) \\
+  &amp;= e^{\lambda x}(\cos\beta x + i\sin\beta x)(U(x) + i V(x)) \\
+  &amp;= e^{\lambda x}[(U(x) \cos\beta x - V(x) \sin\beta x)+i(U(x)
+\sin\beta x + V(x) \cos\beta x)]
+  \end{aligned}\]</span><br />
+原方程是 <span class="math inline">\(\cos \beta
+x\)</span>，那么取复特解的实部，若原方程是 <span
+class="math inline">\(\sin \beta x\)</span>，那么取复特解的虚部</p>
+<p>形式四同样要考虑是否是特征根，只不过要考虑的是 <span
+class="math inline">\(\lambda+i\beta\)</span> 是不是特征根。</p>
+<ul>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+不是特征根，那么待定 <span class="math inline">\(y^*=(u(x)\cos \beta
+x+v(x) \sin \beta x)e^{\lambda x}\)</span>（<span
+class="math inline">\(u(x),v(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实多项式）</li>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+是特征根，那么待定 <span class="math inline">\(y^*=x(u(x)\cos \beta
+x+v(x) \sin \beta x)e^{\lambda x}\)</span>（<span
+class="math inline">\(u(x),v(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实多项式）</li>
+</ul></li>
+</ul>
+<p>实际上上面的并不局限于二阶常系数线性微分方程，一般的，对于 <span
+class="math inline">\(n\)</span>
+阶常系数线性方程也适用。只不过特征根的重数 <span
+class="math inline">\(k\)</span> 范围就变了，可以从 <span
+class="math inline">\(0\)</span> 到 <span
+class="math inline">\(n\)</span>
+（如果是复数特征根，由于复根成对，重数应该为 <span
+class="math inline">\(0\)</span> 到 <span class="math inline">\(\lfloor
+\frac{n}{2} \rfloor\)</span>），特解形式一样，只不过考虑特征根乘上 <span
+class="math inline">\(x^k\)</span></p>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>3-解的结构</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h2 id="解的结构">解的结构</h2>
+<p>在学习解常微分方程时，我们会遇到非齐次线性微分方程的情况，我们先来看一阶非齐次线性微分方程</p>
+<p><span class="math display">\[y&#39;+p(x)y=q(x)\]</span></p>
+<p>这个方程右边不是 <span
+class="math inline">\(0\)</span>，是非齐次方程，我们可以思考如何把非齐次化归为齐次</p>
+<p>我们可以找一个解 <span class="math inline">\(y^*\)</span> 满足 <span
+class="math inline">\({y^*}&#39;+p(x){y^*}=q(x)\)</span>，把这两个方程相减</p>
+<p><span class="math display">\[\begin{aligned}
+    (y&#39;-{y^*}&#39;)+p(x)(y-{y^*})&amp;=0 \\
+    (y-{y^*})&#39;+p(x)(y-{y^*})&amp;=0 \\
+\end{aligned}\]</span></p>
+<p>所以 <span class="math inline">\(y-{y^*}\)</span> 就是齐次通解 <span
+class="math inline">\(y_h\)</span>，则非齐次通解 <span
+class="math inline">\(y=y^*+y_h\)</span></p>
+<p>上面这个结论并不局限于一阶非齐次线性微分方程，而是线性结构都有的性质。</p>
+<p>抽象成 <span class="math inline">\(x\)</span> 被线性算子 <span
+class="math inline">\(A\)</span> 作用，齐次线性方程就是 <span
+class="math inline">\(Ax=0\)</span>（齐次通解为 <span
+class="math inline">\(x_h\)</span>），非齐次线性方程就是 <span
+class="math inline">\(Ax=b\)</span>，取特解 <span
+class="math inline">\(x^*\)</span> 满足 <span
+class="math inline">\(Ax^*=b\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+    Ax&amp;=b \\
+    Ax&amp;=Ax^* \\
+    Ax-Ax^*&amp;=0 \\
+    A(x-x^*)&amp;=0
+\end{aligned}\]</span></p>
+<blockquote>
+<p>注意这步移项用到算子 <span class="math inline">\(A\)</span>
+的<strong>线性性</strong>：<span class="math inline">\(Ax - Ax^* = A(x -
+x^*)\)</span>。<br />
+如果算子 <span class="math inline">\(A\)</span> 没有线性性，也就是 <span
+class="math inline">\(A\)</span> 不是线性算子，就没有这样的结构</p>
+</blockquote>
+<p>则 <span class="math inline">\(x-x^*=x_h\)</span>，即</p>
+<p><span class="math display">\[x=x^*+x_h\]</span></p>
+<p>这就是非齐次线性微分方程解的结构：非齐次通解=非齐次特解+齐次通解</p>
+<p>接下来就是如何求 <span
+class="math inline">\(y^*\)</span>，就需要学习常数变易法和待定系数法了</p>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解线性方程解的结构</li>
+</ul>
+</blockquote>
+</body>
+</html>

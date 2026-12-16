@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>1-预备知识</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h2 id="预备知识">预备知识</h2>
+<p>在学习解常微分方程时，最先学习的应该是认识微分方程</p>
+<ul>
+<li>按阶数：一阶、二阶等；</li>
+<li>按是否线性：线性、非线性；</li>
+<li>对线性方程，按是否常系数：常系数、变系数；</li>
+<li>对线性方程，按是否齐次：齐次、非齐次。</li>
+</ul>
+<p>我们先来简单理解这些术语：</p>
+<ul>
+<li><p>阶数：微分方程中未知函数的最高阶导数的阶数。</p>
+<blockquote>
+<p>如 <span class="math inline">\(y&#39;+y=0\)</span> 中最高阶导数是
+<span class="math inline">\(y&#39;\)</span>，所以是一阶微分方程。<br />
+如 <span class="math inline">\(y&#39;&#39;+y=0\)</span> 中最高阶导数是
+<span
+class="math inline">\(y&#39;&#39;\)</span>，所以是二阶微分方程。</p>
+</blockquote></li>
+<li><p>线性：未知函数及其各阶导数都以一次方出现，且不出现它们的乘积或被函数嵌套（如
+<span class="math inline">\(e^y\)</span>，<span
+class="math inline">\(\sin{y}\)</span> 等等）</p>
+<blockquote>
+<p>如 <span class="math inline">\(y&#39;+xy=0\)</span>，只有 <span
+class="math inline">\(y\)</span> 和 <span
+class="math inline">\(y&#39;\)</span> 这种幂次为一的，没有 <span
+class="math inline">\(y\cdot{y&#39;}\)</span>，也没有 <span
+class="math inline">\(\sin{y}\)</span>，<span
+class="math inline">\(e^y\)</span> 之类的，就是线性微分方程。<br />
+如 <span class="math inline">\(y&#39;+y^2=0\)</span>
+就是非线性微分方程，因为有 <span
+class="math inline">\(y^2\)</span>。<br />
+如 <span class="math inline">\({y&#39;}^2+y=0\)</span>
+也是非线性微分方程，因为有 <span
+class="math inline">\({y&#39;}^2\)</span>。<br />
+如 <span class="math inline">\(y&#39;+\sin{y}=0\)</span>
+也是非线性微分方程，因为有 <span
+class="math inline">\(\sin{y}\)</span>。</p>
+</blockquote></li>
+<li><p>常系数：对线性微分方程，未知函数及其各阶导数前的系数都是常数；若系数含有自变量，就是变系数。</p>
+<blockquote>
+<p>如 <span class="math inline">\(y&#39;+2y=0\)</span>，其中 <span
+class="math inline">\(y&#39;\)</span> 系数是 <span
+class="math inline">\(1\)</span>，<span class="math inline">\(y\)</span>
+系数是 <span
+class="math inline">\(2\)</span>，都是常数，就是常系数微分方程。<br />
+如 <span class="math inline">\(y&#39;+xy=0\)</span>，其中 <span
+class="math inline">\(y\)</span> 系数是 <span
+class="math inline">\(x\)</span>，不是常数，所以是变系数微分方程，只要有一个不是常数就是变系数微分方程。</p>
+</blockquote></li>
+<li><p>齐次：对线性微分方程，右端为 <span
+class="math inline">\(0\)</span> 时称为齐次，右端不为 <span
+class="math inline">\(0\)</span> 时称为非齐次</p>
+<blockquote>
+如 <span
+class="math inline">\(y&#39;+2y=0\)</span>，把所有未知函数及其导数全部放在左边时，只要右边为
+<span class="math inline">\(0\)</span>，就是齐次线性微分方程。<br />
+如 <span class="math inline">\(y&#39;+2y=1\)</span>，右边不为 <span
+class="math inline">\(0\)</span>，就是非齐次线性微分方程。<br />
+注意：齐次在不同语境下含义不同：
+<ul>
+<li>这里先指线性方程右端为 <span class="math inline">\(0\)</span>
+的齐次。</li>
+<li>一阶方程中另有形如 <span
+class="math inline">\(\frac{dy}{dx}=f(\frac{y}{x})\)</span>
+的齐次方程，这里的齐次不是指右端为 <span
+class="math inline">\(0\)</span>，具体先不说。</li>
+</ul>
+</blockquote></li>
+</ul>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解如何识别微分方程的阶数，是否线性</li>
+<li>理解如何识别线性微分方程是否常系数，是否齐次</li>
+</ul>
+</blockquote>
+</body>
+</html>

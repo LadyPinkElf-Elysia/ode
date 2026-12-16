@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>2-分离变量法</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h2 id="分离变量法">分离变量法</h2>
+<p>在学习解常微分方程时，我们认识完微分方程后，最先遇到的就是最简单的类型：一阶常系数齐次线性微分方程，即形如
+<span class="math inline">\(y&#39;+py=0\)</span> （其中 <span
+class="math inline">\(p\)</span> 为常数）的方程</p>
+<p>这种很简单，我们只要把 <span class="math inline">\(y&#39;\)</span>
+写成 <span class="math inline">\(\frac{dy}{dx}\)</span>，然后 <span
+class="math inline">\(y&#39;+py=0\)</span> 就变成 <span
+class="math inline">\(\frac{dy}{dx}+py=0\)</span>。<br />
+简单移项一下，变成 <span
+class="math inline">\(\frac{dy}{dx}=-py\)</span>，显然 <span
+class="math inline">\(y=0\)</span> 也是一个解，当 <span
+class="math inline">\(y\neq 0\)</span> 时，把含 <span
+class="math inline">\(y\)</span> 的写在一起，分离开自变量和因变量，即
+<span class="math inline">\(\frac{dy}{y}=-p\,dx\)</span>。<br />
+两边积分，则 <span
+class="math inline">\(\int{\frac{dy}{y}}=\int{-p\,dx}\)</span>，得到
+<span class="math inline">\(\ln{\lvert y \rvert}=-px+C_1\)</span>（<span
+class="math inline">\(C_1\)</span> 为任意常数），即 <span
+class="math inline">\(y=\pm e^{-px+C_1}=\pm e^{-px}\cdot e^{C_1}=C\cdot
+e^{-px}\)</span> （其中 <span class="math inline">\(C=\pm
+e^{C_1}\)</span>，此时 <span class="math inline">\(C\)</span>
+为任意非零常数，又因为 <span class="math inline">\(y \equiv 0\)</span>
+也是解，对应 <span class="math inline">\(C=0\)</span>，所以 <span
+class="math inline">\(C\)</span> 为任意常数）</p>
+<blockquote>
+<p>整理：<br />
+<span class="math display">\[\begin{aligned}
+    y&#39;+py&amp;=0 \\
+    \frac{dy}{dx}+py&amp;=0 \\
+    \frac{dy}{dx}&amp;=-py \\
+    \frac{dy}{y}&amp;=-p\,dx \\
+    \int{\frac{dy}{y}}&amp;=\int{-p\,dx} \\
+    \ln{\lvert y \rvert}&amp;=-px+C_1 \\
+    y&amp;=\pm e^{-px+C_1} \\
+    y&amp;=C\cdot e^{-px} \\
+\end{aligned}\]</span></p>
+</blockquote>
+<p>当不是常系数时也一样，也就是形如 <span
+class="math inline">\(y&#39;+p(x)y=0\)</span> （其中 <span
+class="math inline">\(p(x)\)</span>
+是一个已知函数），解决方法完全一致，结果是 <span
+class="math inline">\(y=C\cdot e^{-\int{p(x)\,dx}}\)</span> （<span
+class="math inline">\(C\)</span> 为任意常数）</p>
+<blockquote>
+<p>像这种任意常数 <span class="math inline">\(C\)</span>
+的个数和微分方程阶数相同的解，叫做这个微分方程的通解，代入具体数字的就叫特解</p>
+</blockquote>
+<p>上面这种把自变量和因变量分离开的方法就叫分离变量法，解决一阶齐次线性微分方程这种比较简单的可以使用这种方法</p>
+<p>对于一阶常系数齐次线性微分方程可以直接使用分离变量法，但对于更高阶的二阶及以上常系数齐次线性微分方程就没有办法了，这时我们就要引入<a
+href="../html/A-特征方程与特征根.html">特征方程</a></p>
+<blockquote>
+<p>注：在学习后面内容前，先学习完特征方程</p>
+</blockquote>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解分离变量法如何解决一阶齐次线性微分方程</li>
+<li>理解特征方程如何解决 <span class="math inline">\(n\)</span>
+阶常系数齐次线性微分方程</li>
+</ul>
+</blockquote>
+</body>
+</html>

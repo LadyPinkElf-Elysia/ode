@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>6-积分因子法</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h2 id="积分因子法">积分因子法</h2>
+<p>在学习解常微分方程时，我们学习完常数变易法和待定系数法后，比对这两个方法后发现。</p>
+<ul>
+<li>常数变易法不管非齐次项长什么样，只要是已知齐次解组的线性微分方程，都可以使用，但是每次都要解线性方程组，都要做多个积分，计算非常繁琐</li>
+<li>待定系数法虽然计算比常数变易法少，但是只能解非齐次项是封闭族的常系数线性微分方程，适用面较为窄</li>
+</ul>
+<p>有没有介于二者之间，既不需要考虑非齐次项长什么样，又比常数变易法计算少的方法呢？答案是积分因子法。</p>
+<p>有的人可能会觉得奇怪，积分因子法不是只能对一阶线性微分方程使用吗。答案是：并不止，可以利用对常系数线性微分方程的特征方程进行因式分解，把高阶降成一阶，这样就可以用积分因子法。</p>
+<p>二阶常系数线性微分方程 <span
+class="math inline">\(y&#39;&#39;+ay&#39;+by=f(x)\)</span> 的特征方程是
+<span class="math inline">\(r^2+ar+b=0\)</span></p>
+<p>二次方程总能因式分解（代数基本定理：二次方程一定有两个复根）：<span
+class="math inline">\(r^2+a r+b=(r-r_1)(r-r_2)\)</span>，其中 <span
+class="math inline">\(r_1,r_2\)</span> 是两个特征根。<br />
+关键就在这个恒等式：<span
+class="math inline">\((r-r_1)(r-r_2)=r(r-r_2)-r_1(r-r_2)\)</span><br />
+它把乘积拆成两项，公共部分是 <span
+class="math inline">\((r-r_2)\)</span>。搬回方程（<span
+class="math inline">\(r^2\)</span> 对应 <span
+class="math inline">\(y&#39;&#39;\)</span>，<span
+class="math inline">\(r\)</span> 对应 <span
+class="math inline">\(y&#39;\)</span>，常数对应 <span
+class="math inline">\(y\)</span>），左边重排成：<br />
+<span
+class="math display">\[y&#39;&#39;+ay&#39;+by=(y&#39;&#39;-r_2y&#39;)-r_1(y&#39;-r_2y)\]</span><br />
+其中 <span
+class="math inline">\(y&#39;&#39;-r_2y&#39;=(y&#39;-r_2y)&#39;\)</span><br />
+把 <span class="math inline">\(y&#39;-r_2y\)</span> 记作 <span
+class="math inline">\(Y\)</span>，则 <span
+class="math inline">\(Y=y&#39;-r_2y\)</span>，于是方程变成 <span
+class="math inline">\(Y&#39;-r_1Y=f(x)\)</span>，这是一阶，积分因子法可用。<br />
+二阶由此化归成一阶，<span
+class="math inline">\(Y&#39;-r_1Y=f(x)\)</span> 是一阶，两边乘积分因子
+<span class="math inline">\(e^{-r_1x}\)</span>：<br />
+<span
+class="math display">\[\left(e^{-r_1x}Y\right)&#39;=e^{-r_1x}f(x)\]</span><br />
+积分：<br />
+<span class="math display">\[Y=e^{r_1x}\int e^{-r_1x}f(x)
+\,dx\]</span><br />
+再解 <span
+class="math inline">\(y&#39;-r_2y=Y\)</span>，又是一阶，再乘一次积分因子、再积一次分，<span
+class="math inline">\(y\)</span> 就出来了。<br />
+整道题由此变成两个不定积分，与 <span class="math inline">\(f(x)\)</span>
+的形式无关。</p>
+<p>对于 <span class="math inline">\(n\)</span>
+阶常系数线性微分方程这个方法都适用，但要注意，如果求出的特征根是复数，就是复积分，积分结果含复数，由于原方程是实系数，所以取积分结果的实部即可得到实解</p>
+<blockquote>
+<p>以 <span
+class="math inline">\(y&#39;&#39;+3y&#39;+2y=\dfrac{1}{e^x+1}\)</span>
+为例：<br />
+特征方程 <span class="math inline">\(r^2+3r+2=0\)</span>，因式分解 <span
+class="math inline">\((r+1)(r+2)=0\)</span>，特征根 <span
+class="math inline">\(r_1=-1\)</span>，<span
+class="math inline">\(r_2=-2\)</span>。<br />
+按恒等式 <span
+class="math inline">\((r-r_1)(r-r_2)=r(r-r_2)-r_1(r-r_2)\)</span>，取
+<span class="math inline">\(r_1=-1\)</span>、<span
+class="math inline">\(r_2=-2\)</span>，公共部分是 <span
+class="math inline">\((r+2)\)</span>，于是把 <span
+class="math inline">\(y&#39;+2y\)</span> 打包成 <span
+class="math inline">\(Y\)</span>，即 <span
+class="math inline">\(Y=y&#39;+2y\)</span><br />
+则 <span
+class="math inline">\(Y&#39;+Y=y&#39;&#39;+3y&#39;+2y\)</span>，原方程降成一阶：<span
+class="math inline">\(Y&#39;+Y=\frac{1}{e^x+1}\)</span><br />
+两边乘积分因子 <span class="math inline">\(e^x\)</span>：<span
+class="math inline">\(\left(e^xY\right)&#39;=\frac{e^x}{e^x+1}\)</span><br />
+积分：<br />
+<span class="math display">\[\begin{aligned}
+   Y&amp;=e^{-x}\int \frac{e^x}{e^x+1}\,dx \\[4pt]
+   &amp;=e^{-x}\int \frac{1}{1+e^{x}}\,d(e^{x}+1) \\[4pt]
+   &amp;=e^{-x}\ln(1+e^{x}) \\[4pt]
+\end{aligned}\]</span><br />
+由于 <span class="math inline">\(Y=y&#39;+2y\)</span>，即 <span
+class="math inline">\(y&#39;+2y=e^{-x}\ln(e^x+1)\)</span>。两边乘积分因子
+<span class="math inline">\(e^{2x}\)</span>：<span
+class="math inline">\(\left(e^{2x}y\right)&#39;=e^{x}\ln(e^x+1)\)</span><br />
+积分：<br />
+<span class="math display">\[\begin{aligned}
+   y&amp;=e^{-2x}\int e^{x}\ln(e^x+1) \, dx \\[4pt]
+   &amp;=e^{-2x}\int \ln(e^x+1) \, d(e^x+1) \\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-\int(e^x+1) d{\ln(e^x+1)}\right]
+\\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-\int (e^x+1) \frac{e^x}{e^x+1}
+\,dx\right] \\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-\int e^x \,dx\right] \\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-e^x\right] \\[4pt]
+   &amp;=(e^{-x}+e^{-2x})\ln(e^x+1)-e^{-x} \\[4pt]
+\end{aligned}\]</span><br />
+取一个不含齐次解部分的解作特解（后面的 <span
+class="math inline">\(-e^{-x}\)</span> 是齐次解，可并入任意常数）：<span
+class="math inline">\(y_p=(e^{-x}+e^{-2x})\ln(e^x+1)\)</span><br />
+由齐次通解 <span
+class="math inline">\(y_h=C_1e^{-x}+C_2e^{-2x}\)</span>，于是：<br />
+<span class="math display">\[y = C_1e^{-x} + C_2e^{-2x} +
+(e^{-x}+e^{-2x})\ln(e^x+1)\]</span></p>
+</blockquote>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解特征方程如何因式分解</li>
+<li>理解如何将高阶常系数线性微分方程拆分成多个一阶线性微分方程</li>
+</ul>
+</blockquote>
+</body>
+</html>

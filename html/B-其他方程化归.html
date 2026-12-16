@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>B-其他方程化归</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h2 id="其他方程化归">其他方程化归</h2>
+<p>伯努利方程，其中 <span class="math inline">\(n \neq 1\)</span>：</p>
+<p><span class="math display">\[y&#39; + P(x)\,y =
+Q(x)\,y^n\]</span></p>
+<p>书本上会用换元 <span class="math inline">\(z=y^{1-n}\)</span>
+，展示如何将非线性转化为线性，再求解这个</p>
+<p>但本文出发点在于，为什么是这样（即为什么想到令 <span
+class="math inline">\(z=y^{1-n}\)</span> 这样的换元）</p>
+<p>首先，这是非线性方程。<br />
+我们要把非线性化归为线性，就要让右边 <span
+class="math inline">\(y\)</span> 的次幂为0，可以两边同除 <span
+class="math inline">\(y^n\)</span></p>
+<p>则：</p>
+<p><span class="math display">\[y&#39;\cdot y^{-n} + P(x)\,y^{1-n} =
+Q(x)\]</span></p>
+<p>现在微分方程的出现 <span class="math inline">\(y&#39;\cdot
+y^{-n}\)</span>
+这样的非线性项，为了消除这个非线性项，我们可以把这个整体看成一个新函数。</p>
+<p>因为 <span class="math inline">\((y^{1-n})&#39;=(1-n)y^{-n}\cdot
+y&#39;\)</span>，所以上式两边同乘 <span
+class="math inline">\(1-n\)</span></p>
+<p><span class="math display">\[(y^{1-n})&#39; + (1-n)P(x)\,y^{1-n} =
+(1-n)Q(x)\]</span></p>
+<p>把 <span class="math inline">\(y^{1-n}\)</span> 整体打包换元成 <span
+class="math inline">\(z\)</span>，则：</p>
+<p><span class="math display">\[(z)&#39; + (1-n)P(x)\,z =
+(1-n)Q(x)\]</span></p>
+<p>现在已经是线性方程，求出 <span
+class="math inline">\(z\)</span>，再反代即可，不再赘述</p>
+<hr />
+<p>黎卡提方程：</p>
+<p><span class="math display">\[y&#39;=P(x)y^2+Q(x)y+R(x)\]</span></p>
+<p>书本上会设该方程的一个特解 <span
+class="math inline">\(y^*\)</span>，然后设通解 <span
+class="math inline">\(y=y^*+\dfrac{1}{u(x)}\)</span>，然后代入原方程，化简得
+<span
+class="math inline">\(u&#39;+(2P(x)y^*+Q(x))u+P(x)=0\)</span>，这是一个一阶线性微分方程</p>
+<p>但本文的出发点在于，为什么是这样？（即为什么想到令 <span
+class="math inline">\(y=y^*+\dfrac{1}{u(x)}\)</span> 这样的换元）</p>
+<p>首先，这是一个非线性方程。<br />
+我们观察，这个方程的非线性项来源于 <span
+class="math inline">\(y^2\)</span>，我们尝试通过一定手段把 <span
+class="math inline">\(y^2\)</span> 项消除。</p>
+<p>已知 <span class="math inline">\(y^*\)</span> 满足 <span
+class="math inline">\({y^*}&#39;=P(x){y^*}^2+Q(x)y^*+R(x)\)</span>，我们尝试做差，因为做差后可以用导数的差就是函数差的导数，将
+<span class="math inline">\(y&#39;-{y^*}&#39;\)</span>转化为<span
+class="math inline">\({y-y^*}&#39;\)</span></p>
+<p>因此令 <span class="math inline">\(z=y-y^*\)</span>，则 <span
+class="math inline">\((y-y^*)&#39;=P(x)(y^2-{y^*}^2)+Q(x)(y-y^*)\)</span>变成
+<span
+class="math inline">\(z&#39;=P(x)z\cdot(z+2y^*)+Q(x)z\)</span>，故而
+<span class="math inline">\(z&#39;-(2y^*\cdot
+P(x)+Q(x))z=P(x)z^2\)</span> 是一个伯努利方程</p>
+<p>而这个我们只需要再做一次换元 <span
+class="math inline">\(z=\dfrac{1}{u(x)}\)</span>，则 <span
+class="math inline">\(z&#39;=-\dfrac{u&#39;}{u^2}\)</span></p>
+<p>代入得 <span
+class="math inline">\(-\dfrac{u&#39;}{u^2}-(2y^*{P(x)}+Q(x))\dfrac{1}{u}=P(x)\dfrac{1}{u^2}\)</span></p>
+<p>化简得 <span
+class="math inline">\(u&#39;+(2y^*P(x)+Q(x))u+P(x)=0\)</span>，这是一个一阶线性微分方程，剩下不再赘述</p>
+<hr />
+<p>欧拉方程</p>
+<p><span
+class="math display">\[x^2y&#39;&#39;+pxy&#39;+qy=0\]</span></p>
+<p>书本上会用换元 <span
+class="math inline">\(x=e^t\)</span>，展示如何将变系数转化为常系数，再求解这个</p>
+<p>但本文出发点在于，为什么是这样？（即为什么想到令 <span
+class="math inline">\(x=e^t\)</span> 这样的换元）</p>
+<p>首先，这是一个变系数方程，分析式子，发现 <span
+class="math inline">\(x\)</span> 的次幂与 <span
+class="math inline">\(y\)</span> 的导数次幂相等，即有 <span
+class="math inline">\(x^2y&#39;&#39;,x^1y&#39;,x^0y\)</span>
+这样的结构。<br />
+如果我们能把这个整体化成一个函数的导数就好了，这样就是一个常系数方程</p>
+<p>根据：</p>
+<p><span class="math display">\[\begin{aligned}
+   xy&#39;
+   &amp;=x\cdot \dfrac{dy}{dx} \\[4pt]
+   &amp;= \dfrac{x}{dx} \cdot dy \\[4pt]
+   &amp;= \dfrac{1}{\dfrac{dx}{x} } \cdot dy \\[4pt]
+   &amp;= \dfrac{dy}{ d\ln x } \\[4pt]
+\end{aligned}\]</span></p>
+<p>把 <span class="math inline">\(\ln x\)</span>当成一个整体 <span
+class="math inline">\(t\)</span>，问题就变成了 <span
+class="math inline">\(y\)</span> 关于 <span
+class="math inline">\(t\)</span> 的微分方程（即令 <span
+class="math inline">\(t=\ln x\)</span>）</p>
+<p>因为这样 <span class="math inline">\(\dfrac{dy}{d\ln x}\)</span>
+变成了 <span class="math inline">\(\dfrac{dy}{dt}\)</span>，即：</p>
+<p><span class="math display">\[xy&#39; = \dfrac{dy}{dt}\]</span></p>
+<p>那对于 <span
+class="math inline">\(x^2y&#39;&#39;\)</span>，我们还需要再处理，因为
+<span class="math inline">\(y&#39;&#39; = \dfrac{d}{dx}\left(
+\dfrac{dy}{dx} \right) = \dfrac{d}{dx}\left( \dfrac{1}{x} \cdot
+\dfrac{dy}{dt} \right)\)</span></p>
+<blockquote>
+<p>注：这里用到了刚才的结果 <span class="math inline">\(\dfrac{dy}{dx} =
+\dfrac{1}{x} \cdot \dfrac{dy}{dt}\)</span></p>
+</blockquote>
+<p>继续求导（对 <span class="math inline">\(x\)</span> 求导时， <span
+class="math inline">\(\dfrac{1}{x}\)</span>和<span
+class="math inline">\(\dfrac{dy}{dt}\)</span> 都要分别对 <span
+class="math inline">\(x\)</span> 求导）：</p>
+<p><span class="math display">\[\begin{aligned}
+   y&#39;&#39;
+   &amp;= \frac{d}{dx}\left( \frac{1}{x} \cdot \frac{dy}{dt} \right)
+\\[4pt]
+   &amp;= \frac{d}{dx}\left( \frac{1}{x} \right) \cdot \frac{dy}{dt} +
+\frac{1}{x} \cdot \frac{d}{dx}\left( \frac{dy}{dt} \right)\\[4pt]
+   &amp;= -\frac{1}{x^2} \cdot \frac{dy}{dt} + \frac{1}{x} \cdot \left(
+\frac{1}{x} \cdot \frac{d^2y}{dt^2} \right) \\[4pt]
+   &amp;= \frac{1}{x^2}\left( \frac{d^2y}{dt^2} - \frac{dy}{dt} \right)
+\\[4pt]
+\end{aligned}\]</span></p>
+<blockquote>
+<p>注：第二项中，由链式法则：<span
+class="math inline">\(\dfrac{d}{dx}\left( \dfrac{dy}{dt} \right) =
+\dfrac{dt}{dx} \cdot \dfrac{d^2y}{dt^2} = \dfrac{1}{x} \cdot
+\dfrac{d^2y}{dt^2}\)</span></p>
+</blockquote>
+<p>因此：</p>
+<p><span class="math display">\[x^2 y&#39;&#39; = \frac{d^2y}{dt^2} -
+\frac{dy}{dt}\]</span></p>
+<blockquote>
+<p>或者写成导数的形式<br />
+<span class="math display">\[\begin{aligned}
+   y&#39;&#39;(x)
+   &amp;=[ y&#39;(x) ]&#39; \\[4pt]
+   \textnormal{因为}xy&#39;(x) &amp;= \dfrac{dy}{dt}=y&#39;(t) ，t=\ln x
+\\[4pt]
+   \textnormal{则}y&#39;(x) &amp;= \dfrac{1}{x} \cdot y&#39;(t) \\[4pt]
+   \textnormal{即}[ y&#39;(x) ]&#39; &amp;=[\dfrac{1}{x} \cdot
+y&#39;(t)]&#39; \\[4pt]
+   &amp;= [-\dfrac{1}{x^2} \cdot y&#39;(t) + \dfrac{1}{x} y&#39;&#39;(t)
+\cdot t&#39; ] \\[4pt]
+   &amp;= [-\dfrac{1}{x^2} \cdot y&#39;(t) + \dfrac{1}{x} y&#39;&#39;(t)
+\cdot (\ln x)&#39; ] \\[4pt]
+   &amp;= [-\dfrac{1}{x^2} \cdot y&#39;(t) + \dfrac{1}{x^2}
+y&#39;&#39;(t) ] \\[4pt]
+   &amp;= \dfrac{1}{x^2} \left[ y&#39;&#39;(t) - y&#39;(t) \right]
+\\[4pt]
+   \\
+   \textnormal{因此} y&#39;&#39;(x) &amp;= \dfrac{1}{x^2} \left[
+y&#39;&#39;(t) - y&#39;(t) \right] \\[4pt]
+\end{aligned}\]</span></p>
+</blockquote>
+<p>现在把 <span class="math inline">\(xy&#39;\)</span> 和 <span
+class="math inline">\(x^2y&#39;&#39;\)</span> 代入原方程 <span
+class="math inline">\(x^2y&#39;&#39;+pxy&#39;+qy=0\)</span>，每一项都变成了对
+<span class="math inline">\(t\)</span> 的导数：</p>
+<p><span class="math display">\[\left( \frac{d^2y}{dt^2} - \frac{dy}{dt}
+\right) + p\left( \frac{dy}{dt} \right) + qy = 0,\]</span></p>
+<p>整理得：</p>
+<p><span class="math display">\[\frac{d^2y}{dt^2} + (p-1)\frac{dy}{dt} +
+qy = 0\]</span></p>
+<p>即：</p>
+<p><span
+class="math display">\[y&#39;&#39;(t)+(p-1)y&#39;(t)+qy(t)=0\]</span></p>
+<p>这就是一个关于 <span class="math inline">\(t\)</span>
+的二阶常系数线性微分方程，求出 <span
+class="math inline">\(y(t)\)</span>，再代入 <span
+class="math inline">\(t=\ln x\)</span> 即可。</p>
+<blockquote>
+<p>若方程中出现 <span class="math inline">\((ax+b)^k y^{(k)}(x)\)</span>
+这种欧拉方程的推广形式，令 <span class="math inline">\(u =
+ax+b\)</span>，<span class="math inline">\(t = \ln
+u\)</span>，方法基本相同</p>
+</blockquote>
+</body>
+</html>

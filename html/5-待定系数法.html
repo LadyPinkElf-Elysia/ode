@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>5-待定系数法</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h2 id="待定系数法">待定系数法</h2>
+<p>在学习解常微分方程时，我们还会学习待定系数法，所谓待定系数法就是根据常系数线性微分方程的非齐次项形式，猜测特解的形式</p>
+<blockquote>
+<p>对于非齐次项是封闭族的形式，待定系数法比常数变易法快得多</p>
+</blockquote>
+<p>这实际是封闭性决定的，所谓封闭性，其实就是类似有理数经过加减乘除后仍然是一个有理数一样，一个集合的元素运算后结果仍然在集合内，那么就称这个集合对这种运算封闭，这类函数的集合可以称为族，这种封闭集合就叫封闭族</p>
+<p>举个例子：<br />
+整数相加、相减、相乘，结果还是整数，所以整数对加、减、乘法封闭<br />
+整数除整数，结果可能带小数，所以整数对除法不封闭。</p>
+<p>多项式求导还是多项式，指数函数求导还是指数，<span
+class="math inline">\(\sin x,\cos x\)</span> 求导仍在正余弦的线性组合
+<span class="math inline">\(A\sin x+B\cos x\)</span>
+之内，那么多项式，指数函数，三角函数对求导封闭。</p>
+<blockquote>
+<p>实际上，多项式×指数、多项式×三角函数、指数×三角函数、指数×多项式×三角函数也对求导封闭，证明见<a
+href="../html/C-封闭性.html">封闭性</a></p>
+</blockquote>
+<p>正是因为封闭性，所以我们才可以用待定系数法，因为结果总可以用待定的式子表达。</p>
+<p>如果非齐次项是不同类型的封闭族组合，如 <span
+class="math inline">\(e^{x}+x\)</span>
+就利用叠加原理，拆分成两个方程，一个方程的非齐次项是 <span
+class="math inline">\(e^x\)</span>，另一个方程的非齐次项是 <span
+class="math inline">\(x\)</span>，分别求出对应方程的特解，然后利用叠加原理加起来就是原方程的特解</p>
+<blockquote>
+<p>叠加原理<br />
+若 <span class="math inline">\(y_1\)</span> 满足 <span
+class="math inline">\(y&#39;&#39;+p(x)y&#39;+q(x)y=f_1(x)\)</span>，<span
+class="math inline">\(y_2\)</span> 满足 <span
+class="math inline">\(y&#39;&#39;+p(x)y&#39;+q(x)y=f_2(x)\)</span>，则
+<span class="math inline">\(C_1y_1+C_2y_2\)</span> 满足：<br />
+<span
+class="math display">\[y&#39;&#39;+p(x)y&#39;+q(x)y=C_1f_1(x)+C_2f_2(x)\]</span><br />
+有两种常用用法：</p>
+<ul>
+<li>右边为 <span
+class="math inline">\(0\)</span>：齐次解任意线性组合仍是解；</li>
+<li>右边是 <span class="math inline">\(f_1+f_2\)</span>：分别求出对应
+<span class="math inline">\(f_1\)</span>、<span
+class="math inline">\(f_2\)</span> 的特解，加起来就是原方程的特解</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>以 <span class="math inline">\(y&#39;&#39; + 3y&#39; + 2y =
+5e^{2x}\)</span> 为例：<br />
+特征方程 <span class="math inline">\(r^2+3r+2=0\)</span>，特征根 <span
+class="math inline">\(r=-1,-2\)</span>，<span
+class="math inline">\(\lambda=2\)</span> 不是特征根。<br />
+设非齐次特解 <span class="math inline">\(y^* = A
+e^{2x}\)</span>，代入原方程。<br />
+<span class="math display">\[(4A + 6A + 2A)e^{2x} = 12A e^{2x} =
+5e^{2x}\]</span><br />
+则 <span class="math inline">\(A = \dfrac{5}{12}\)</span>。<br />
+非齐次特解 <span class="math inline">\(y^* =
+\dfrac{5}{12}e^{2x}\)</span>，齐次通解 <span class="math inline">\(y_h =
+C_1 e^{-x} + C_2 e^{-2x}\)</span>，于是<br />
+<span class="math display">\[y = C_1 e^{-x} + C_2 e^{-2x} +
+\dfrac{5}{12}e^{2x}\]</span></p>
+</blockquote>
+<blockquote>
+<p>以 <span class="math inline">\(y&#39;&#39; - 2y&#39; + y = x
+e^{2x}\)</span> 为例<br />
+特征方程 <span class="math inline">\(r^2-2r+1=0\)</span>，特征根 <span
+class="math inline">\(r=1\)</span>，<span
+class="math inline">\(\lambda=2\)</span> 不是特征根。<br />
+设非齐次特解 <span class="math inline">\(y^* =
+(Ax+B)e^{2x}\)</span>。<br />
+<span class="math display">\[\begin{aligned}
+    (y^*) &amp;= (Ax+B)e^{2x}, \\
+    (y^*)&#39; &amp;= (2Ax+2B + A)e^{2x},\\
+    (y^*)&#39;&#39; &amp;= (4Ax+4B+4A)e^{2x}
+\end{aligned}\]</span><br />
+代入原方程<br />
+<span class="math display">\[\begin{aligned}
+    \text{原式} &amp;= (4Ax+4B+4A) - 2(2Ax+2B+A) + (Ax+B) \\[4pt]
+    &amp;= (4A-4A+A)x + (4B+4A-4B-2A+B) \\[4pt]
+    &amp;= Ax + (2A+B) \\[4pt]
+\end{aligned}\]</span><br />
+比对 <span class="math inline">\(x e^{2x}\)</span> 的系数（注意 <span
+class="math inline">\(e^{2x}\)</span> 已约去），得 <span
+class="math inline">\(A=1\)</span>，<span class="math inline">\(2A+B=0
+\Rightarrow B=-2\)</span>。<br />
+非齐次特解 <span class="math inline">\(y^* =
+(x-2)e^{2x}\)</span>，齐次通解 <span class="math inline">\(y_{h} =
+(C_1+C_2 x) e^{x}\)</span>，于是<br />
+<span class="math display">\[y=(C_1+C_2 x) e^{x} +
+(x-2)e^{2x}\]</span></p>
+</blockquote>
+<blockquote>
+<p><span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y = e^x + \sin
+x\)</span><br />
+齐次方程为 <span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y =
+0\)</span>，特征方程 <span class="math inline">\(r^2 - 3r + 2 =
+0\)</span>，特征根 <span class="math inline">\(r_1 = 1,\; r_2 =
+2\)</span>。齐次通解为：<span class="math inline">\(y_h = C_1 e^x + C_2
+e^{2x}\)</span><br />
+求 <span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y = e^x\)</span>
+的特解 <span class="math inline">\(y_{p1}\)</span>：<br />
+右端项 <span class="math inline">\(e^x\)</span> 中的指数参数 <span
+class="math inline">\(\lambda = 1\)</span>
+是单重特征根，根据待定系数法，设 <span class="math inline">\(y_{p1} = A
+x e^x\)</span><br />
+求导：<br />
+<span class="math display">\[\begin{aligned}
+y_{p1}&#39; &amp;= A e^x (1 + x), \\[4pt]
+y_{p1}&#39;&#39; &amp;= A e^x (2 + x) \\[4pt]
+\end{aligned}\]</span><br />
+代入方程左边：<br />
+<span class="math display">\[\begin{aligned}
+\text{左边}
+&amp;= y_{p1}&#39;&#39; - 3y_{p1}&#39; + 2y_{p1} \\[4pt]
+&amp;= A e^x (2 + x) - 3A e^x (1 + x) + 2A x e^x \\[4pt]
+&amp;= A e^x \big[ (2 + x) - 3(1 + x) + 2x \big] \\[4pt]
+&amp;= A e^x (-1) = -A e^x \\[4pt]
+\end{aligned}\]</span><br />
+令其等于 <span class="math inline">\(e^x\)</span>，得 <span
+class="math inline">\(-A = 1\)</span>，即 <span class="math inline">\(A
+= -1\)</span>，故<br />
+<span class="math display">\[y_{p1} = -x e^x\]</span><br />
+求 <span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y = \sin
+x\)</span> 的特解 <span class="math inline">\(y_{p2}\)</span>：<br />
+利用复数法，<span class="math inline">\(\sin x\)</span> 是 <span
+class="math inline">\(e^{ix}\)</span> 的虚部，考虑复方程<br />
+<span class="math display">\[Y&#39;&#39; - 3Y&#39; + 2Y =
+e^{ix}\]</span><br />
+对应 <span class="math inline">\(\lambda =
+i\)</span>，它不是特征根（特征根为 <span
+class="math inline">\(1,2\)</span>）。<br />
+设复特解 <span class="math inline">\(Y = B
+e^{ix}\)</span>，代入复方程得<br />
+<span class="math display">\[(i^2 - 3i + 2) B e^{ix} = e^{ix} \quad
+\Longrightarrow \quad (1 - 3i) B = 1,\]</span><br />
+故<br />
+<span class="math display">\[\begin{aligned}
+   B
+   &amp;= \dfrac{1}{1 - 3i} \\[4pt]
+   &amp;= \dfrac{1 + 3i}{(1 - 3i)(1 + 3i)} \\[4pt]
+   &amp;= \dfrac{1 + 3i}{10} \\[4pt]
+   &amp;= \dfrac{1}{10} + \dfrac{3}{10}i \\[4pt]
+\end{aligned}\]</span><br />
+于是复特解为<br />
+<span class="math display">\[\begin{aligned}
+   Y
+   &amp;= \left( \dfrac{1}{10} + \dfrac{3}{10}i \right) e^{ix} \\[4pt]
+   &amp;= \left( \dfrac{1}{10} + \dfrac{3}{10}i \right) (\cos x + i \sin
+x) \\[4pt]
+\end{aligned}\]</span><br />
+取虚部即得原方程对应于 <span class="math inline">\(\sin x\)</span>
+的特解：<br />
+<span class="math display">\[\begin{aligned}
+   y_{p2}
+   &amp;= \operatorname{Im}(Y) \\[4pt]
+   &amp;= \dfrac{1}{10} \sin x + \dfrac{3}{10} \cos x \\[4pt]
+   &amp;= \dfrac{3}{10} \cos x + \dfrac{1}{10} \sin x \\[4pt]
+\end{aligned}\]</span><br />
+利用叠加原理把两个特解加起来<br />
+<span class="math display">\[y_p = y_{p1} + y_{p2} = -x e^x +
+\dfrac{3}{10} \cos x + \dfrac{1}{10} \sin x\]</span><br />
+则原方程非齐次通解：<br />
+<span class="math display">\[y = C_1 e^x + C_2 e^{2x} - x e^x +
+\dfrac{3}{10} \cos x + \dfrac{1}{10} \sin x  
+\left( C_1,C_2\text{为任意常数} \right)\]</span></p>
+</blockquote>
+<blockquote>
+<p>待定系数法的适用范围：<br />
+非齐次项是封闭族的常系数线性微分方程（变系数因为含有其他函数，会破坏封闭性）</p>
+</blockquote>
+<blockquote>
+<p><a
+href="../html/D-微分算子法.html">微分算子法</a>是更高效的待定系数法，待定系数法是猜出解的形式，然后逐步待定出每个系数，而算子法更聪明一点，也是先猜出解的形式，但他不是逐步待定系数，而是运用算子封装了这些操作，从而可以直接求出一个整体，也就是求出所有的系数</p>
+</blockquote>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解封闭性如何求出这些封闭族的特解形式</li>
+<li>理解待定系数法求解思路</li>
+<li>理解微分算子法是如何封装待定系数法的</li>
+</ul>
+</blockquote>
+</body>
+</html>
