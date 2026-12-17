@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.13" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>index</title>
+  <title>化归</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -180,17 +180,1747 @@
       vertical-align: middle;
     }
   </style>
+  <script defer="" src="es5/tex-svg-full.js"
+  type="text/javascript"></script>
 </head>
 <body>
-<h1 id="化归">化归</h1>
-<ol start="0" type="1">
-<li><a href="./html/0-引言.html">引言</a></li>
-<li><a href="./html/1-预备知识.html">预备知识</a></li>
-<li><a href="./html/2-分离变量法.html">分离变量法</a></li>
-<li><a href="./html/3-解的结构.html">解的结构</a></li>
-<li><a href="./html/4-常数变易法.html">常数变易法</a></li>
-<li><a href="./html/5-待定系数法.html">待定系数法</a></li>
-<li><a href="./html/6-积分因子法.html">积分因子法</a></li>
+<header id="title-block-header">
+<h1 class="title">化归</h1>
+</header>
+<h2 id="引言">引言</h2>
+<p>在学习解常微分方程时，我们常用到两种方法：</p>
+<ul>
+<li>常数变易法</li>
+<li>待定系数法</li>
+</ul>
+<p>但这两种方法在许多人看来都比较像<strong>魔术</strong>：</p>
+<ul>
+<li>常数变易法突然就把齐次通解的任意常数 <span
+class="math inline">\(C\)</span> 变易成一个函数 <span
+class="math inline">\(C(x)\)</span> 然后代入非齐次原方程求出 <span
+class="math inline">\(C(x)\)</span> ，却不知道为什么可以变易</li>
+<li>待定系数法根据非齐次项突然待定出特解的式子，然后代入原方程求出系数，但不知道为什么这样子待定</li>
+</ul>
+<p>本文旨在从化归出发，利用化归教你如何理解这两种方法</p>
+<p>所谓<strong>化归</strong>，其实很简单。</p>
+<ul>
+<li><strong>化</strong>：转化、变化、消解。<br />
+指把一个问题、对象或形式<strong>变成另一种形式</strong>。</li>
+<li><strong>归</strong>：回归、归结、归到。<br />
+指把变化后的东西<strong>归结到已知的、已解决的或更简单的情形</strong>。</li>
+</ul>
+<p>合起来，<strong>“化归”就是“转化与归结”</strong>：<br />
+把一个复杂、陌生、难解的问题，通过某种变换，<strong>转化为已知的、简单的或已经解决的问题</strong>，再借助后者求得原问题的答案——这是总纲。</p>
+<blockquote>
+<p>根据总纲，化归的拆分思路可细分为这几类：</p>
+<ul>
+<li>把一个复杂的大问题拆分成同类型的更简单的小问题</li>
+<li>把一个复杂的大问题拆分为多个不同小问题的组合</li>
+<li>把一个复杂的大问题换成更简单、统一的角度来理解。</li>
+</ul>
+</blockquote>
+<p>举个例子：</p>
+<p>在我们只会加法，不会减法时，我们遇到 <span
+class="math inline">\(5-3\)</span> 就会想 <span
+class="math inline">\(3\)</span> 加上多少等于 <span
+class="math inline">\(5\)</span>。</p>
+<p>同理，在我们只会乘法，不会除法时，我们遇到 <span
+class="math inline">\(6 \div 3\)</span> 就会想 <span
+class="math inline">\(3\)</span> 乘上多少等于 <span
+class="math inline">\(6\)</span>。</p>
+<p>同理，在我们只会指数，不会对数时，我们遇到 <span
+class="math inline">\(\log_2{x}=3\)</span> 就会想利用指对互换，变成
+<span class="math inline">\(x=2^3=8\)</span>。</p>
+<p>综上所述，化归其实很简单，就是<strong>把未知的问题转化并归结到已知的问题上</strong></p>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解化归这一概念的双重含义（化和归）</li>
+<li>理解化归总纲和拆分思路的含义</li>
+</ul>
+</blockquote>
+<h2 id="预备知识">预备知识</h2>
+<p>在学习解常微分方程时，最先学习的应该是认识微分方程</p>
+<ul>
+<li>按阶数：一阶、二阶等；</li>
+<li>按是否线性：线性、非线性；</li>
+<li>对线性方程，按是否常系数：常系数、变系数；</li>
+<li>对线性方程，按是否齐次：齐次、非齐次。</li>
+</ul>
+<p>我们先来简单理解这些术语：</p>
+<ul>
+<li><p>阶数：微分方程中未知函数的最高阶导数的阶数。</p>
+<blockquote>
+<p>如 <span class="math inline">\(y&#39;+y=0\)</span> 中最高阶导数是
+<span class="math inline">\(y&#39;\)</span>，所以是一阶微分方程。<br />
+如 <span class="math inline">\(y&#39;&#39;+y=0\)</span> 中最高阶导数是
+<span
+class="math inline">\(y&#39;&#39;\)</span>，所以是二阶微分方程。</p>
+</blockquote></li>
+<li><p>线性：未知函数及其各阶导数都以一次方出现，且不出现它们的乘积或被函数嵌套（如
+<span class="math inline">\(e^y\)</span>，<span
+class="math inline">\(\sin{y}\)</span> 等等）</p>
+<blockquote>
+<p>如 <span class="math inline">\(y&#39;+xy=0\)</span>，只有 <span
+class="math inline">\(y\)</span> 和 <span
+class="math inline">\(y&#39;\)</span> 这种幂次为一的，没有 <span
+class="math inline">\(y\cdot{y&#39;}\)</span>，也没有 <span
+class="math inline">\(\sin{y}\)</span>，<span
+class="math inline">\(e^y\)</span> 之类的，就是线性微分方程。<br />
+如 <span class="math inline">\(y&#39;+y^2=0\)</span>
+就是非线性微分方程，因为有 <span
+class="math inline">\(y^2\)</span>。<br />
+如 <span class="math inline">\({y&#39;}^2+y=0\)</span>
+也是非线性微分方程，因为有 <span
+class="math inline">\({y&#39;}^2\)</span>。<br />
+如 <span class="math inline">\(y&#39;+\sin{y}=0\)</span>
+也是非线性微分方程，因为有 <span
+class="math inline">\(\sin{y}\)</span>。</p>
+</blockquote></li>
+<li><p>常系数：对线性微分方程，未知函数及其各阶导数前的系数都是常数；若系数含有自变量，就是变系数。</p>
+<blockquote>
+<p>如 <span class="math inline">\(y&#39;+2y=0\)</span>，其中 <span
+class="math inline">\(y&#39;\)</span> 系数是 <span
+class="math inline">\(1\)</span>，<span class="math inline">\(y\)</span>
+系数是 <span
+class="math inline">\(2\)</span>，都是常数，就是常系数微分方程。<br />
+如 <span class="math inline">\(y&#39;+xy=0\)</span>，其中 <span
+class="math inline">\(y\)</span> 系数是 <span
+class="math inline">\(x\)</span>，不是常数，所以是变系数微分方程，只要有一个不是常数就是变系数微分方程。</p>
+</blockquote></li>
+<li><p>齐次：对线性微分方程，右端为 <span
+class="math inline">\(0\)</span> 时称为齐次，右端不为 <span
+class="math inline">\(0\)</span> 时称为非齐次</p>
+<blockquote>
+如 <span
+class="math inline">\(y&#39;+2y=0\)</span>，把所有未知函数及其导数全部放在左边时，只要右边为
+<span class="math inline">\(0\)</span>，就是齐次线性微分方程。<br />
+如 <span class="math inline">\(y&#39;+2y=1\)</span>，右边不为 <span
+class="math inline">\(0\)</span>，就是非齐次线性微分方程。<br />
+注意：齐次在不同语境下含义不同：
+<ul>
+<li>这里先指线性方程右端为 <span class="math inline">\(0\)</span>
+的齐次。</li>
+<li>一阶方程中另有形如 <span
+class="math inline">\(\frac{dy}{dx}=f(\frac{y}{x})\)</span>
+的齐次方程，这里的齐次不是指右端为 <span
+class="math inline">\(0\)</span>，具体先不说。</li>
+</ul>
+</blockquote></li>
+</ul>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解如何识别微分方程的阶数，是否线性</li>
+<li>理解如何识别线性微分方程是否常系数，是否齐次</li>
+</ul>
+</blockquote>
+<h2 id="分离变量法">分离变量法</h2>
+<p>在学习解常微分方程时，我们认识完微分方程后，最先遇到的就是最简单的类型：一阶常系数齐次线性微分方程，即形如
+<span class="math inline">\(y&#39;+py=0\)</span> （其中 <span
+class="math inline">\(p\)</span> 为常数）的方程</p>
+<p>这种很简单，我们只要把 <span class="math inline">\(y&#39;\)</span>
+写成 <span class="math inline">\(\frac{dy}{dx}\)</span>，然后 <span
+class="math inline">\(y&#39;+py=0\)</span> 就变成 <span
+class="math inline">\(\frac{dy}{dx}+py=0\)</span>。<br />
+简单移项一下，变成 <span
+class="math inline">\(\frac{dy}{dx}=-py\)</span>，显然 <span
+class="math inline">\(y=0\)</span> 也是一个解，当 <span
+class="math inline">\(y\neq 0\)</span> 时，把含 <span
+class="math inline">\(y\)</span> 的写在一起，分离开自变量和因变量，即
+<span class="math inline">\(\frac{dy}{y}=-p\,dx\)</span>。<br />
+两边积分，则 <span
+class="math inline">\(\int{\frac{dy}{y}}=\int{-p\,dx}\)</span>，得到
+<span class="math inline">\(\ln{\lvert y \rvert}=-px+C_1\)</span>（<span
+class="math inline">\(C_1\)</span> 为任意常数），即 <span
+class="math inline">\(y=\pm e^{-px+C_1}=\pm e^{-px}\cdot e^{C_1}=C\cdot
+e^{-px}\)</span> （其中 <span class="math inline">\(C=\pm
+e^{C_1}\)</span>，此时 <span class="math inline">\(C\)</span>
+为任意非零常数，又因为 <span class="math inline">\(y \equiv 0\)</span>
+也是解，对应 <span class="math inline">\(C=0\)</span>，所以 <span
+class="math inline">\(C\)</span> 为任意常数）</p>
+<blockquote>
+<p>整理：<br />
+<span class="math display">\[\begin{aligned}
+    y&#39;+py&amp;=0 \\
+    \frac{dy}{dx}+py&amp;=0 \\
+    \frac{dy}{dx}&amp;=-py \\
+    \frac{dy}{y}&amp;=-p\,dx \\
+    \int{\frac{dy}{y}}&amp;=\int{-p\,dx} \\
+    \ln{\lvert y \rvert}&amp;=-px+C_1 \\
+    y&amp;=\pm e^{-px+C_1} \\
+    y&amp;=C\cdot e^{-px} \\
+\end{aligned}\]</span></p>
+</blockquote>
+<p>当不是常系数时也一样，也就是形如 <span
+class="math inline">\(y&#39;+p(x)y=0\)</span> （其中 <span
+class="math inline">\(p(x)\)</span>
+是一个已知函数），解决方法完全一致，结果是 <span
+class="math inline">\(y=C\cdot e^{-\int{p(x)\,dx}}\)</span> （<span
+class="math inline">\(C\)</span> 为任意常数）</p>
+<blockquote>
+<p>像这种任意常数 <span class="math inline">\(C\)</span>
+的个数和微分方程阶数相同的解，叫做这个微分方程的通解，代入具体数字的就叫特解</p>
+</blockquote>
+<p>上面这种把自变量和因变量分离开的方法就叫分离变量法，解决一阶齐次线性微分方程这种比较简单的可以使用这种方法</p>
+<p>对于一阶常系数齐次线性微分方程可以直接使用分离变量法，但对于更高阶的二阶及以上常系数齐次线性微分方程就没有办法了，这时我们就要引入<a
+href="html/A-特征方程与特征根.html">特征方程</a></p>
+<blockquote>
+<p>注：在学习后面内容前，先学习完特征方程</p>
+</blockquote>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解分离变量法如何解决一阶齐次线性微分方程</li>
+<li>理解特征方程如何解决 <span class="math inline">\(n\)</span>
+阶常系数齐次线性微分方程</li>
+</ul>
+</blockquote>
+<h2 id="解的结构">解的结构</h2>
+<p>在学习解常微分方程时，我们会遇到非齐次线性微分方程的情况，我们先来看一阶非齐次线性微分方程</p>
+<p><span class="math display">\[y&#39;+p(x)y=q(x)\]</span></p>
+<p>这个方程右边不是 <span
+class="math inline">\(0\)</span>，是非齐次方程，我们可以思考如何把非齐次化归为齐次</p>
+<p>我们可以找一个解 <span class="math inline">\(y^*\)</span> 满足 <span
+class="math inline">\({y^*}&#39;+p(x){y^*}=q(x)\)</span>，把这两个方程相减</p>
+<p><span class="math display">\[\begin{aligned}
+    (y&#39;-{y^*}&#39;)+p(x)(y-{y^*})&amp;=0 \\
+    (y-{y^*})&#39;+p(x)(y-{y^*})&amp;=0 \\
+\end{aligned}\]</span></p>
+<p>所以 <span class="math inline">\(y-{y^*}\)</span> 就是齐次通解 <span
+class="math inline">\(y_h\)</span>，则非齐次通解 <span
+class="math inline">\(y=y^*+y_h\)</span></p>
+<p>上面这个结论并不局限于一阶非齐次线性微分方程，而是线性结构都有的性质。</p>
+<p>抽象成 <span class="math inline">\(x\)</span> 被线性算子 <span
+class="math inline">\(A\)</span> 作用，齐次线性方程就是 <span
+class="math inline">\(Ax=0\)</span>（齐次通解为 <span
+class="math inline">\(x_h\)</span>），非齐次线性方程就是 <span
+class="math inline">\(Ax=b\)</span>，取特解 <span
+class="math inline">\(x^*\)</span> 满足 <span
+class="math inline">\(Ax^*=b\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+    Ax&amp;=b \\
+    Ax&amp;=Ax^* \\
+    Ax-Ax^*&amp;=0 \\
+    A(x-x^*)&amp;=0
+\end{aligned}\]</span></p>
+<blockquote>
+<p>注意这步移项用到算子 <span class="math inline">\(A\)</span>
+的<strong>线性性</strong>：<span class="math inline">\(Ax - Ax^* = A(x -
+x^*)\)</span>。<br />
+如果算子 <span class="math inline">\(A\)</span> 没有线性性，也就是 <span
+class="math inline">\(A\)</span> 不是线性算子，就没有这样的结构</p>
+</blockquote>
+<p>则 <span class="math inline">\(x-x^*=x_h\)</span>，即</p>
+<p><span class="math display">\[x=x^*+x_h\]</span></p>
+<p>这就是非齐次线性微分方程解的结构：非齐次通解=非齐次特解+齐次通解</p>
+<p>接下来就是如何求 <span
+class="math inline">\(y^*\)</span>，就需要学习常数变易法和待定系数法了</p>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解线性方程解的结构</li>
+</ul>
+</blockquote>
+<h2 id="常数变易法">常数变易法</h2>
+<p>在学习解常微分方程时，我们会学习常数变易法，我们先来看一阶非齐次线性微分方程</p>
+<p><span class="math display">\[y&#39;+p(x)y=q(x)\]</span></p>
+<p>设对应的齐次方程 <span class="math inline">\(y&#39;+p(x)y=0\)</span>
+的齐次通解为 <span class="math inline">\(C_1 y_1\)</span>。<br />
+则非齐次方程通解 <span class="math inline">\(y=C_1 y_1+y^*\)</span></p>
+<p>我们可以把 <span class="math inline">\(y^*\)</span> 写成 <span
+class="math inline">\(y^* = \dfrac{y^*}{y_1}\cdot
+y_1\)</span>，这一步把比值 <span
+class="math inline">\(\dfrac{y^*}{y_1}\)</span> 看成一个整体。</p>
+<blockquote>
+<p>这里常数变易法不是直接求解 <span
+class="math inline">\(y^*\)</span>，而是把 <span
+class="math inline">\(y^*\)</span>
+封装在一个整体里，这是一种间接的思路</p>
+</blockquote>
+<p><span class="math display">\[\begin{aligned}
+    y&amp;=C_1 y_1+y^* \\
+    &amp;= C_1 y_1 + \dfrac{y^*}{y_1} \cdot y_1 \\
+    &amp;= \left(C_1 + \dfrac{y^*}{y_1}\right) \cdot y_1
+\end{aligned}\]</span></p>
+<p>括号里是一个新函数，把 <span class="math inline">\(\left(C_1 +
+\dfrac{y^*}{y_1}\right)\)</span> 记作 <span
+class="math inline">\(C(x)\)</span></p>
+<p>于是非齐次通解为 <span class="math inline">\(y=C(x)y_1\)</span></p>
+<p>所以求出齐次通解 <span class="math inline">\(y_h=C_1y_1\)</span>
+后，只要把常数 <span class="math inline">\(C_1\)</span> 变易为函数 <span
+class="math inline">\(C(x)\)</span>，然后代入非齐次方程，求出 <span
+class="math inline">\(C(x)\)</span>，就可以求出非齐次通解了</p>
+<blockquote>
+<p>以 <span class="math inline">\(y&#39; + 2x y = 3x\)</span>
+为例：<br />
+利用分离变量法，求出齐次通解 <span
+class="math inline">\(y_h=Ce^{-x^2}\)</span><br />
+设 <span class="math inline">\(y = u(x) e^{-x^2}\)</span>，代入 <span
+class="math inline">\(y&#39; + 2x y = 3x\)</span>，代入后含 <span
+class="math inline">\(u(x)\)</span> 的项抵消，只剩 <span
+class="math inline">\(u&#39;(x) e^{-x^2} = 3x\)</span><br />
+积分得 <span class="math inline">\(u(x) = \dfrac{3}{2} e^{x^2} +
+C\)</span>，代回得通解 <span class="math inline">\(y = C e^{-x^2} +
+\dfrac{3}{2}\)</span>。</p>
+</blockquote>
+<blockquote>
+<p>这个抵消来自齐次结构：<span class="math inline">\(y_1\)</span>
+是齐次解，<span class="math inline">\(y_1&#39; + 2x y_1 = 0\)</span>
+恒成立。<br />
+写出 <span class="math inline">\(y = u(x) y_1\)</span>，其中 <span
+class="math inline">\(y_1=e^{-x^2}\)</span>：<br />
+<span class="math display">\[\begin{aligned}
+   y &amp;= u(x) y_1   \\
+   y&#39; &amp;= u&#39;(x) y_1+ u(x) y_1&#39;
+\end{aligned}\]</span><br />
+代入原式：<br />
+<span class="math display">\[\begin{aligned}
+   \mathrm{原式}
+   &amp;=u&#39;(x) y_1+ u(x) y_1&#39; + 2x u(x) y_1 \\
+   &amp;=u&#39;(x) y_1 + u(x)(y_1&#39;+2x y_1) \\
+   &amp;=u&#39;(x) y_1 + 0
+\end{aligned}\]</span><br />
+于是 <span class="math inline">\(u&#39;(x) e^{-x^2} = 3x\)</span>。</p>
+</blockquote>
+<p>然后来到二阶非齐次线性微分方程</p>
+<p><span class="math display">\[y&#39;&#39; + p(x)y&#39; + q(x) y =
+r(x)\]</span></p>
+<p>设对应的齐次方程 <span class="math inline">\(y&#39;&#39; + p(x)y&#39;
++ q(x) y =0\)</span> 的齐次通解为 <span class="math inline">\(C_1 y_1 +
+C_2 y_2\)</span>，其中 <span class="math inline">\(y_1,y_2\)</span>
+是两个线性无关的齐次解。<br />
+则非齐次通解 <span class="math inline">\(y = C_1 y_1 + C_2 y_2 +
+y^*\)</span>，其中 <span
+class="math inline">\(y^*=y_1^*+y_2^*\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+   y
+   &amp;= C_1 y_1 + C_2 y_2 + y^* \\
+   &amp;= C_1 y_1 + C_2 y_2 + y_1^* + y_2^* \\
+   &amp;= \left(C_1 + \dfrac{y_1^* }{y_1}\right) \cdot y_1 + \left(C_2 +
+\dfrac{y_2^*}{y_2}\right) \cdot y_2 \\
+   &amp;= u_1(x) y_1 + u_2(x) y_2
+\end{aligned}\]</span></p>
+<p>所以通解写成 <span class="math inline">\(y = u_1(x) y_1 + u_2(x)
+y_2\)</span>，<span class="math inline">\(u_1(x),u_2(x)\)</span>
+是两个待定函数。</p>
+<p>由于引入了两个待定函数，但只有一个非齐次方程，解有无穷多组，我们只要其中一组
+<span class="math inline">\(u_1(x),u_2(x)\)</span>
+即可，所以我们可以引入一个约束条件，为了代入原方程，我们先求导数</p>
+<p><span class="math display">\[y&#39; = u_1(x) y_1&#39; + u_2(x)
+y_2&#39; + (u_1&#39;(x) y_1 + u_2&#39;(x) y_2)\]</span></p>
+<p>如果带着 <span class="math inline">\(u_1&#39;(x) y_1 + u_2&#39;(x)
+y_2\)</span> 继续求导，就会产生 <span
+class="math inline">\(u_1&#39;&#39;(x),u_2&#39;&#39;(x)\)</span>，所以我们可以引入约束
+<span class="math inline">\(u_1&#39;(x) y_1 + u_2&#39;(x) y_2 =
+0\)</span>，则 <span class="math inline">\(y&#39; = u_1 y_1&#39; + u_2
+y_2&#39;\)</span>，<span class="math inline">\(y&#39;&#39;\)</span>
+中不会出现 <span
+class="math inline">\(u_1&#39;&#39;(x),u_2&#39;&#39;(x)\)</span>。</p>
+<blockquote>
+<p>你也可以选择其他约束，但这个约束最简单</p>
+</blockquote>
+<blockquote>
+<p>以 <span class="math inline">\(y&#39;&#39; + y = \tan x\)</span>
+为例：<br />
+利用特征方程，求出齐次通解 <span class="math inline">\(y_h = C_1 \cos x
++ C_2 \sin x\)</span><br />
+设 <span class="math inline">\(y = u_1(x)\cos x + u_2(x)\sin
+x\)</span>，代入 <span class="math inline">\(y&#39;&#39; + y = \tan
+x\)</span><br />
+先求导数：<br />
+<span class="math display">\[\begin{aligned}
+    y&#39; &amp;= -u_1\sin x + u_2\cos x + u_1&#39;\cos x + u_2&#39;\sin
+x, \\
+    y&#39;&#39; &amp;= -u_1\cos x - u_2\sin x - u_1&#39;\sin x +
+u_2&#39;\cos x
+\end{aligned}\]</span><br />
+注：在 <span class="math inline">\(y&#39;\)</span> 处令 <span
+class="math inline">\(u_1&#39;\cos x + u_2&#39;\sin
+x=0\)</span>，防止产生高阶导数。<br />
+代入得 <span class="math inline">\(-u_1&#39;\sin x + u_2&#39;\cos x =
+\tan x\)</span><br />
+<span class="math display">\[\begin{cases}
+    \begin{aligned}
+        u_1&#39;\cos x + u_2&#39;\sin x &amp;= 0, \\
+        -u_1&#39;\sin x + u_2&#39;\cos x &amp;= \tan x
+    \end{aligned}
+\end{cases}\]</span><br />
+解得：<br />
+<span class="math display">\[\begin{cases}
+    \begin{aligned}
+        u_1&#39; &amp;= -\frac{\sin^2 x}{\cos x} \\
+        u_2&#39; &amp;= \sin x
+    \end{aligned}
+\end{cases}\]</span><br />
+解出 <span class="math inline">\(u_1(x),u_2(x)\)</span><br />
+<span class="math display">\[\begin{aligned}
+    u_1
+    &amp;= -\int \frac{\sin^2 x}{\cos x} dx \\
+    &amp;= -\int \frac{1-\cos^2 x}{\cos x} dx \\
+    &amp;= -\int \left( \frac{1}{\cos x} - \cos x \right) dx \\
+    &amp;= -\int (\sec x - \cos x) dx \\
+    &amp;= -\ln \lvert \sec x + \tan x \rvert + \sin x + C_1 \\
+    \\
+    u_2 &amp;= \int \sin x dx \\
+    &amp;= -\cos x + C_2
+\end{aligned}\]</span><br />
+取一组特殊值，求非齐次特解（<span
+class="math inline">\(C_1=C_2=0\)</span>），则:<br />
+<span class="math display">\[\begin{aligned}
+    y^* &amp;= (-\ln \lvert \sec x+\tan x \rvert +\sin x)\cos x + (-\cos
+x)\sin x \\
+    &amp;= -\cos x \cdot \ln \lvert \sec x+\tan x \rvert
+\end{aligned}\]</span><br />
+也可以不走“取特殊值求非齐次特解”这个思路，利用 <span
+class="math inline">\(u_1,u_2\)</span> 的值，代回 <span
+class="math inline">\(y = u_1(x)\cos x + u_2(x)\sin
+x\)</span>，直接求出非齐次通解<br />
+<span class="math display">\[\begin{aligned}
+    y &amp;= u_1(x)\cos x + u_2(x)\sin x \\
+    &amp;= (-\ln \lvert \sec x + \tan x \rvert + \sin x + C_1)\cos x +
+(-\cos x + C_2)\sin x \\
+    &amp;= C_1\cos x + C_2\sin x - \cos x \cdot \ln \lvert \sec x+\tan x
+\rvert
+\end{aligned}\]</span><br />
+则非齐次通解 <span class="math inline">\(y = C_1\cos x + C_2\sin x -
+\cos x \cdot \ln \lvert \sec x+\tan x \rvert\)</span></p>
+</blockquote>
+<p>最后拓展到 <span class="math inline">\(n\)</span>
+阶非齐次线性微分方程</p>
+<p><span class="math display">\[y^{(n)} + a_{n-1}(x) y^{(n-1)} + \cdots
++ a_1(x) y&#39; + a_0(x) y = f(x),\]</span></p>
+<p>先求出齐次通解 <span class="math inline">\(y_h = C_1 y_1 + C_2 y_2 +
+\cdots + C_n y_n\)</span></p>
+<p>设 <span class="math inline">\(y = u_1(x) y_1 + u_2(x) y_2 + \cdots +
+u_n(x) y_n\)</span>，为了确定一组解，引入 <span
+class="math inline">\(n-1\)</span> 个约束条件（下面就把 <span
+class="math inline">\(u_i(x)\)</span> 简写为 <span
+class="math inline">\(u_i\)</span>）</p>
+<p><span class="math display">\[\begin{cases}
+    \begin{aligned}
+        u_1&#39; y_1 + u_2&#39; y_2 + \cdots + u_n&#39; y_n &amp;= 0, \\
+        u_1&#39; y_1&#39; + u_2&#39; y_2&#39; + \cdots + u_n&#39;
+y_n&#39; &amp;= 0, \\
+        \qquad \vdots \\
+        u_1&#39; y_1^{(n-2)} + u_2&#39; y_2^{(n-2)} + \cdots + u_n&#39;
+y_n^{(n-2)} &amp;= 0, \\
+        u_1&#39; y_1^{(n-1)} + u_2&#39; y_2^{(n-1)} + \cdots + u_n&#39;
+y_n^{(n-1)} &amp;= f(x) \\
+    \end{aligned}
+\end{cases}\]</span></p>
+<p>即 <span class="math inline">\(\sum\limits_{i=1}^n u_i&#39; y_i^{(j)}
+= 0\)</span> （其中 <span
+class="math inline">\(j=0,1,\ldots,n-2\)</span>）且 <span
+class="math inline">\(\sum\limits_{i=1}^n u_i&#39; y_i^{(n-1)} =
+f(x)\)</span>，解出 <span class="math inline">\(u_1&#39;, \cdots,
+u_n&#39;\)</span>，然后分别积分求出 <span class="math inline">\(u_1,
+\cdots, u_n\)</span>，对积分结果取一些常数，代入即得特解 <span
+class="math inline">\(y^*\)</span>，则非齐次通解 <span
+class="math inline">\(y=y_h+y^*\)</span></p>
+<blockquote>
+<p>常数变易法的适用范围：<br />
+线性微分方程（不管常系数还是变系数，常系数能用特征方程求出线性无关解组，变系数就不能用特征方程求线性无关解组，但如果已知线性无关解组，仍然可以用常数变易法求解变系数线性微分方程的通解）</p>
+</blockquote>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解解的结构如何推出常数变易法的形式</li>
+<li>理解常数变易法求解非齐次线性微分方程的思路</li>
+</ul>
+</blockquote>
+<h2 id="待定系数法">待定系数法</h2>
+<p>在学习解常微分方程时，我们还会学习待定系数法，所谓待定系数法就是根据常系数线性微分方程的非齐次项形式，猜测特解的形式</p>
+<blockquote>
+<p>对于非齐次项是封闭族的形式，待定系数法比常数变易法快得多</p>
+</blockquote>
+<p>这实际是封闭性决定的，所谓封闭性，其实就是类似有理数经过加减乘除后仍然是一个有理数一样，一个集合的元素运算后结果仍然在集合内，那么就称这个集合对这种运算封闭，这类函数的集合可以称为族，这种封闭集合就叫封闭族</p>
+<p>举个例子：<br />
+整数相加、相减、相乘，结果还是整数，所以整数对加、减、乘法封闭<br />
+整数除整数，结果可能带小数，所以整数对除法不封闭。</p>
+<p>多项式求导还是多项式，指数函数求导还是指数，<span
+class="math inline">\(\sin x,\cos x\)</span> 求导仍在正余弦的线性组合
+<span class="math inline">\(A\sin x+B\cos x\)</span>
+之内，那么多项式，指数函数，三角函数对求导封闭。</p>
+<blockquote>
+<p>实际上，多项式×指数、多项式×三角函数、指数×三角函数、指数×多项式×三角函数也对求导封闭，证明见<a
+href="html/C-封闭性.html">封闭性</a></p>
+</blockquote>
+<p>正是因为封闭性，所以我们才可以用待定系数法，因为结果总可以用待定的式子表达。</p>
+<p>如果非齐次项是不同类型的封闭族组合，如 <span
+class="math inline">\(e^{x}+x\)</span>
+就利用叠加原理，拆分成两个方程，一个方程的非齐次项是 <span
+class="math inline">\(e^x\)</span>，另一个方程的非齐次项是 <span
+class="math inline">\(x\)</span>，分别求出对应方程的特解，然后利用叠加原理加起来就是原方程的特解</p>
+<blockquote>
+<p>叠加原理<br />
+若 <span class="math inline">\(y_1\)</span> 满足 <span
+class="math inline">\(y&#39;&#39;+p(x)y&#39;+q(x)y=f_1(x)\)</span>，<span
+class="math inline">\(y_2\)</span> 满足 <span
+class="math inline">\(y&#39;&#39;+p(x)y&#39;+q(x)y=f_2(x)\)</span>，则
+<span class="math inline">\(C_1y_1+C_2y_2\)</span> 满足：<br />
+<span
+class="math display">\[y&#39;&#39;+p(x)y&#39;+q(x)y=C_1f_1(x)+C_2f_2(x)\]</span><br />
+有两种常用用法：</p>
+<ul>
+<li>右边为 <span
+class="math inline">\(0\)</span>：齐次解任意线性组合仍是解；</li>
+<li>右边是 <span class="math inline">\(f_1+f_2\)</span>：分别求出对应
+<span class="math inline">\(f_1\)</span>、<span
+class="math inline">\(f_2\)</span> 的特解，加起来就是原方程的特解</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>以 <span class="math inline">\(y&#39;&#39; + 3y&#39; + 2y =
+5e^{2x}\)</span> 为例：<br />
+特征方程 <span class="math inline">\(r^2+3r+2=0\)</span>，特征根 <span
+class="math inline">\(r=-1,-2\)</span>，<span
+class="math inline">\(\lambda=2\)</span> 不是特征根。<br />
+设非齐次特解 <span class="math inline">\(y^* = A
+e^{2x}\)</span>，代入原方程。<br />
+<span class="math display">\[(4A + 6A + 2A)e^{2x} = 12A e^{2x} =
+5e^{2x}\]</span><br />
+则 <span class="math inline">\(A = \dfrac{5}{12}\)</span>。<br />
+非齐次特解 <span class="math inline">\(y^* =
+\dfrac{5}{12}e^{2x}\)</span>，齐次通解 <span class="math inline">\(y_h =
+C_1 e^{-x} + C_2 e^{-2x}\)</span>，于是<br />
+<span class="math display">\[y = C_1 e^{-x} + C_2 e^{-2x} +
+\dfrac{5}{12}e^{2x}\]</span></p>
+</blockquote>
+<blockquote>
+<p>以 <span class="math inline">\(y&#39;&#39; - 2y&#39; + y = x
+e^{2x}\)</span> 为例<br />
+特征方程 <span class="math inline">\(r^2-2r+1=0\)</span>，特征根 <span
+class="math inline">\(r=1\)</span>，<span
+class="math inline">\(\lambda=2\)</span> 不是特征根。<br />
+设非齐次特解 <span class="math inline">\(y^* =
+(Ax+B)e^{2x}\)</span>。<br />
+<span class="math display">\[\begin{aligned}
+    (y^*) &amp;= (Ax+B)e^{2x}, \\
+    (y^*)&#39; &amp;= (2Ax+2B + A)e^{2x},\\
+    (y^*)&#39;&#39; &amp;= (4Ax+4B+4A)e^{2x}
+\end{aligned}\]</span><br />
+代入原方程<br />
+<span class="math display">\[\begin{aligned}
+    \text{原式} &amp;= (4Ax+4B+4A) - 2(2Ax+2B+A) + (Ax+B) \\[4pt]
+    &amp;= (4A-4A+A)x + (4B+4A-4B-2A+B) \\[4pt]
+    &amp;= Ax + (2A+B) \\[4pt]
+\end{aligned}\]</span><br />
+比对 <span class="math inline">\(x e^{2x}\)</span> 的系数（注意 <span
+class="math inline">\(e^{2x}\)</span> 已约去），得 <span
+class="math inline">\(A=1\)</span>，<span class="math inline">\(2A+B=0
+\Rightarrow B=-2\)</span>。<br />
+非齐次特解 <span class="math inline">\(y^* =
+(x-2)e^{2x}\)</span>，齐次通解 <span class="math inline">\(y_{h} =
+(C_1+C_2 x) e^{x}\)</span>，于是<br />
+<span class="math display">\[y=(C_1+C_2 x) e^{x} +
+(x-2)e^{2x}\]</span></p>
+</blockquote>
+<blockquote>
+<p><span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y = e^x + \sin
+x\)</span><br />
+齐次方程为 <span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y =
+0\)</span>，特征方程 <span class="math inline">\(r^2 - 3r + 2 =
+0\)</span>，特征根 <span class="math inline">\(r_1 = 1,\; r_2 =
+2\)</span>。齐次通解为：<span class="math inline">\(y_h = C_1 e^x + C_2
+e^{2x}\)</span><br />
+求 <span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y = e^x\)</span>
+的特解 <span class="math inline">\(y_{p1}\)</span>：<br />
+右端项 <span class="math inline">\(e^x\)</span> 中的指数参数 <span
+class="math inline">\(\lambda = 1\)</span>
+是单重特征根，根据待定系数法，设 <span class="math inline">\(y_{p1} = A
+x e^x\)</span><br />
+求导：<br />
+<span class="math display">\[\begin{aligned}
+y_{p1}&#39; &amp;= A e^x (1 + x), \\[4pt]
+y_{p1}&#39;&#39; &amp;= A e^x (2 + x) \\[4pt]
+\end{aligned}\]</span><br />
+代入方程左边：<br />
+<span class="math display">\[\begin{aligned}
+\text{左边}
+&amp;= y_{p1}&#39;&#39; - 3y_{p1}&#39; + 2y_{p1} \\[4pt]
+&amp;= A e^x (2 + x) - 3A e^x (1 + x) + 2A x e^x \\[4pt]
+&amp;= A e^x \big[ (2 + x) - 3(1 + x) + 2x \big] \\[4pt]
+&amp;= A e^x (-1) = -A e^x \\[4pt]
+\end{aligned}\]</span><br />
+令其等于 <span class="math inline">\(e^x\)</span>，得 <span
+class="math inline">\(-A = 1\)</span>，即 <span class="math inline">\(A
+= -1\)</span>，故<br />
+<span class="math display">\[y_{p1} = -x e^x\]</span><br />
+求 <span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y = \sin
+x\)</span> 的特解 <span class="math inline">\(y_{p2}\)</span>：<br />
+利用复数法，<span class="math inline">\(\sin x\)</span> 是 <span
+class="math inline">\(e^{ix}\)</span> 的虚部，考虑复方程<br />
+<span class="math display">\[Y&#39;&#39; - 3Y&#39; + 2Y =
+e^{ix}\]</span><br />
+对应 <span class="math inline">\(\lambda =
+i\)</span>，它不是特征根（特征根为 <span
+class="math inline">\(1,2\)</span>）。<br />
+设复特解 <span class="math inline">\(Y = B
+e^{ix}\)</span>，代入复方程得<br />
+<span class="math display">\[(i^2 - 3i + 2) B e^{ix} = e^{ix} \quad
+\Longrightarrow \quad (1 - 3i) B = 1,\]</span><br />
+故<br />
+<span class="math display">\[\begin{aligned}
+   B
+   &amp;= \dfrac{1}{1 - 3i} \\[4pt]
+   &amp;= \dfrac{1 + 3i}{(1 - 3i)(1 + 3i)} \\[4pt]
+   &amp;= \dfrac{1 + 3i}{10} \\[4pt]
+   &amp;= \dfrac{1}{10} + \dfrac{3}{10}i \\[4pt]
+\end{aligned}\]</span><br />
+于是复特解为<br />
+<span class="math display">\[\begin{aligned}
+   Y
+   &amp;= \left( \dfrac{1}{10} + \dfrac{3}{10}i \right) e^{ix} \\[4pt]
+   &amp;= \left( \dfrac{1}{10} + \dfrac{3}{10}i \right) (\cos x + i \sin
+x) \\[4pt]
+\end{aligned}\]</span><br />
+取虚部即得原方程对应于 <span class="math inline">\(\sin x\)</span>
+的特解：<br />
+<span class="math display">\[\begin{aligned}
+   y_{p2}
+   &amp;= \operatorname{Im}(Y) \\[4pt]
+   &amp;= \dfrac{1}{10} \sin x + \dfrac{3}{10} \cos x \\[4pt]
+   &amp;= \dfrac{3}{10} \cos x + \dfrac{1}{10} \sin x \\[4pt]
+\end{aligned}\]</span><br />
+利用叠加原理把两个特解加起来<br />
+<span class="math display">\[y_p = y_{p1} + y_{p2} = -x e^x +
+\dfrac{3}{10} \cos x + \dfrac{1}{10} \sin x\]</span><br />
+则原方程非齐次通解：<br />
+<span class="math display">\[y = C_1 e^x + C_2 e^{2x} - x e^x +
+\dfrac{3}{10} \cos x + \dfrac{1}{10} \sin x  
+\left( C_1,C_2\text{为任意常数} \right)\]</span></p>
+</blockquote>
+<blockquote>
+<p>待定系数法的适用范围：<br />
+非齐次项是封闭族的常系数线性微分方程（变系数因为含有其他函数，会破坏封闭性）</p>
+</blockquote>
+<blockquote>
+<p><a
+href="html/D-微分算子法.html">微分算子法</a>是更高效的待定系数法，待定系数法是猜出解的形式，然后逐步待定出每个系数，而算子法更聪明一点，也是先猜出解的形式，但他不是逐步待定系数，而是运用算子封装了这些操作，从而可以直接求出一个整体，也就是求出所有的系数</p>
+</blockquote>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解封闭性如何求出这些封闭族的特解形式</li>
+<li>理解待定系数法求解思路</li>
+<li>理解微分算子法是如何封装待定系数法的</li>
+</ul>
+</blockquote>
+<h2 id="积分因子法">积分因子法</h2>
+<p>在学习解常微分方程时，我们学习完常数变易法和待定系数法后，比对这两个方法后发现。</p>
+<ul>
+<li>常数变易法不管非齐次项长什么样，只要是已知齐次解组的线性微分方程，都可以使用，但是每次都要解线性方程组，都要做多个积分，计算非常繁琐</li>
+<li>待定系数法虽然计算比常数变易法少，但是只能解非齐次项是封闭族的常系数线性微分方程，适用面较为窄</li>
+</ul>
+<p>有没有介于二者之间，既不需要考虑非齐次项长什么样，又比常数变易法计算少的方法呢？答案是积分因子法。</p>
+<p>有的人可能会觉得奇怪，积分因子法不是只能对一阶线性微分方程使用吗。答案是：并不止，可以利用对常系数线性微分方程的特征方程进行因式分解，把高阶降成一阶，这样就可以用积分因子法。</p>
+<p>二阶常系数线性微分方程 <span
+class="math inline">\(y&#39;&#39;+ay&#39;+by=f(x)\)</span> 的特征方程是
+<span class="math inline">\(r^2+ar+b=0\)</span></p>
+<p>二次方程总能因式分解（代数基本定理：二次方程一定有两个复根）：<span
+class="math inline">\(r^2+a r+b=(r-r_1)(r-r_2)\)</span>，其中 <span
+class="math inline">\(r_1,r_2\)</span> 是两个特征根。<br />
+关键就在这个恒等式：<span
+class="math inline">\((r-r_1)(r-r_2)=r(r-r_2)-r_1(r-r_2)\)</span><br />
+它把乘积拆成两项，公共部分是 <span
+class="math inline">\((r-r_2)\)</span>。搬回方程（<span
+class="math inline">\(r^2\)</span> 对应 <span
+class="math inline">\(y&#39;&#39;\)</span>，<span
+class="math inline">\(r\)</span> 对应 <span
+class="math inline">\(y&#39;\)</span>，常数对应 <span
+class="math inline">\(y\)</span>），左边重排成：<br />
+<span
+class="math display">\[y&#39;&#39;+ay&#39;+by=(y&#39;&#39;-r_2y&#39;)-r_1(y&#39;-r_2y)\]</span><br />
+其中 <span
+class="math inline">\(y&#39;&#39;-r_2y&#39;=(y&#39;-r_2y)&#39;\)</span><br />
+把 <span class="math inline">\(y&#39;-r_2y\)</span> 记作 <span
+class="math inline">\(Y\)</span>，则 <span
+class="math inline">\(Y=y&#39;-r_2y\)</span>，于是方程变成 <span
+class="math inline">\(Y&#39;-r_1Y=f(x)\)</span>，这是一阶，积分因子法可用。<br />
+二阶由此化归成一阶，<span
+class="math inline">\(Y&#39;-r_1Y=f(x)\)</span> 是一阶，两边乘积分因子
+<span class="math inline">\(e^{-r_1x}\)</span>：<br />
+<span
+class="math display">\[\left(e^{-r_1x}Y\right)&#39;=e^{-r_1x}f(x)\]</span><br />
+积分：<br />
+<span class="math display">\[Y=e^{r_1x}\int e^{-r_1x}f(x)
+\,dx\]</span><br />
+再解 <span
+class="math inline">\(y&#39;-r_2y=Y\)</span>，又是一阶，再乘一次积分因子、再积一次分，<span
+class="math inline">\(y\)</span> 就出来了。<br />
+整道题由此变成两个不定积分，与 <span class="math inline">\(f(x)\)</span>
+的形式无关。</p>
+<p>对于 <span class="math inline">\(n\)</span>
+阶常系数线性微分方程这个方法都适用，但要注意，如果求出的特征根是复数，就是复积分，积分结果含复数，由于原方程是实系数，所以取积分结果的实部即可得到实解</p>
+<blockquote>
+<p>以 <span
+class="math inline">\(y&#39;&#39;+3y&#39;+2y=\dfrac{1}{e^x+1}\)</span>
+为例：<br />
+特征方程 <span class="math inline">\(r^2+3r+2=0\)</span>，因式分解 <span
+class="math inline">\((r+1)(r+2)=0\)</span>，特征根 <span
+class="math inline">\(r_1=-1\)</span>，<span
+class="math inline">\(r_2=-2\)</span>。<br />
+按恒等式 <span
+class="math inline">\((r-r_1)(r-r_2)=r(r-r_2)-r_1(r-r_2)\)</span>，取
+<span class="math inline">\(r_1=-1\)</span>、<span
+class="math inline">\(r_2=-2\)</span>，公共部分是 <span
+class="math inline">\((r+2)\)</span>，于是把 <span
+class="math inline">\(y&#39;+2y\)</span> 打包成 <span
+class="math inline">\(Y\)</span>，即 <span
+class="math inline">\(Y=y&#39;+2y\)</span><br />
+则 <span
+class="math inline">\(Y&#39;+Y=y&#39;&#39;+3y&#39;+2y\)</span>，原方程降成一阶：<span
+class="math inline">\(Y&#39;+Y=\frac{1}{e^x+1}\)</span><br />
+两边乘积分因子 <span class="math inline">\(e^x\)</span>：<span
+class="math inline">\(\left(e^xY\right)&#39;=\frac{e^x}{e^x+1}\)</span><br />
+积分：<br />
+<span class="math display">\[\begin{aligned}
+   Y&amp;=e^{-x}\int \frac{e^x}{e^x+1}\,dx \\[4pt]
+   &amp;=e^{-x}\int \frac{1}{1+e^{x}}\,d(e^{x}+1) \\[4pt]
+   &amp;=e^{-x}\ln(1+e^{x}) \\[4pt]
+\end{aligned}\]</span><br />
+由于 <span class="math inline">\(Y=y&#39;+2y\)</span>，即 <span
+class="math inline">\(y&#39;+2y=e^{-x}\ln(e^x+1)\)</span>。两边乘积分因子
+<span class="math inline">\(e^{2x}\)</span>：<span
+class="math inline">\(\left(e^{2x}y\right)&#39;=e^{x}\ln(e^x+1)\)</span><br />
+积分：<br />
+<span class="math display">\[\begin{aligned}
+   y&amp;=e^{-2x}\int e^{x}\ln(e^x+1) \, dx \\[4pt]
+   &amp;=e^{-2x}\int \ln(e^x+1) \, d(e^x+1) \\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-\int(e^x+1) d{\ln(e^x+1)}\right]
+\\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-\int (e^x+1) \frac{e^x}{e^x+1}
+\,dx\right] \\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-\int e^x \,dx\right] \\[4pt]
+   &amp;=e^{-2x}\left[(e^x+1)\ln(e^x+1)-e^x\right] \\[4pt]
+   &amp;=(e^{-x}+e^{-2x})\ln(e^x+1)-e^{-x} \\[4pt]
+\end{aligned}\]</span><br />
+取一个不含齐次解部分的解作特解（后面的 <span
+class="math inline">\(-e^{-x}\)</span> 是齐次解，可并入任意常数）：<span
+class="math inline">\(y_p=(e^{-x}+e^{-2x})\ln(e^x+1)\)</span><br />
+由齐次通解 <span
+class="math inline">\(y_h=C_1e^{-x}+C_2e^{-2x}\)</span>，于是：<br />
+<span class="math display">\[y = C_1e^{-x} + C_2e^{-2x} +
+(e^{-x}+e^{-2x})\ln(e^x+1)\]</span></p>
+</blockquote>
+<blockquote>
+<p>本节小结：</p>
+<ul>
+<li>理解特征方程如何因式分解</li>
+<li>理解如何将高阶常系数线性微分方程拆分成多个一阶线性微分方程</li>
+</ul>
+</blockquote>
+<h2 id="特征方程与特征根">特征方程与特征根</h2>
+<p><strong>n阶常系数齐次线性微分方程</strong>：</p>
+<p><span class="math display">\[a_n y^{(n)} + a_{n-1} y^{(n-1)} + \cdots
++ a_1 y&#39; + a_0 y = 0\]</span></p>
+<p>其中 <span class="math inline">\(a_n, a_{n-1}, \cdots, a_0\)</span>
+是常数，<span class="math inline">\(a_n \neq 0\)</span>，<span
+class="math inline">\(y\)</span> 是 <span
+class="math inline">\(x\)</span> 的函数。</p>
+<p>以二阶常系数齐次线性方程为例：</p>
+<p><span class="math display">\[y&#39;&#39; + a y&#39; + b y = 0, \quad
+a,b \in \mathrm{R},\]</span></p>
+<p>观察方程结构：<span class="math inline">\(y\)</span>
+的各阶导数乘以常数后线性组合等于 0。<br />
+什么样的函数在求导后形式不变，只是多出一个常数系数？</p>
+<p><strong>指数函数</strong> <span class="math inline">\(y =
+e^{rx}\)</span>（<span class="math inline">\(r\)</span>
+为常数）具备这一性质。</p>
+<p><span class="math display">\[y&#39; = r e^{rx} \quad y&#39;&#39; =
+r^2 e^{rx} \quad \cdots \quad y^{(n)}=r^n e^{rx}\]</span></p>
+<p>将 <span class="math inline">\(y = e^{rx}\)</span> 代入方程：</p>
+<p><span class="math display">\[\begin{aligned}
+   (r^2 e^{rx}) + a (r e^{rx}) + b (e^{rx}) &amp;= 0 \\[4pt]
+   e^{rx} ( r^2 + a r + b) &amp;= 0 \\[4pt]
+   r^2 + a r + b &amp;= 0 \\[4pt]
+\end{aligned}\]</span></p>
+<p>这个代数方程就称为 <strong>特征方程</strong> ，它的解 <span
+class="math inline">\(r\)</span> 称为 <strong>特征根</strong> 。<br />
+我们通过猜测指数解，把微分方程求解问题转化成了代数方程求根问题。</p>
+<blockquote>
+<p>线性无关解：两个函数的比值不是一个常数，如 <span
+class="math inline">\(2x\)</span> 和 <span
+class="math inline">\(x\)</span> 的比值为 <span
+class="math inline">\(\frac{2x}{x}=2\)</span>，是一个常数，所以 <span
+class="math inline">\(2x\)</span> 和 <span
+class="math inline">\(x\)</span> 是线性相关解<br />
+而 <span class="math inline">\(e^{2x}\)</span> 和 <span
+class="math inline">\(e^x\)</span> 的比值是 <span
+class="math inline">\(\frac{e^{2x}}{e^x}=e^x\)</span>，不是一个常数，则
+<span class="math inline">\(e^{2x}\)</span> 和 <span
+class="math inline">\(e^x\)</span> 是线性无关解</p>
+</blockquote>
+<p>根据二次方程解的情况，特征根 <span class="math inline">\(r\)</span>
+可以分为三种情况：</p>
+<ol type="1">
+<li><p>两个不相等的实根 <span class="math inline">\(r_1 \neq
+r_2\)</span>：<br />
+此时得到两个线性无关解 <span class="math inline">\(y_1 = e^{r_1
+x}\)</span>，<span class="math inline">\(y_2 = e^{r_2 x}\)</span></p>
+<blockquote>
+<p>若 <span class="math inline">\(y_1, y_2\)</span>
+是线性无关解，则任意线性组合 <span class="math inline">\(C_1 y_1 + C_2
+y_2\)</span> 也是解</p>
+</blockquote>
+<p>通解为：</p>
+<p><span class="math display">\[y = C_1 e^{r_1 x} + C_2 e^{r_2
+x}\]</span></p></li>
+<li><p>重根 <span class="math inline">\(r_1 = r_2 = r\)</span><br />
+此时只得到一个解 <span class="math inline">\(y_1 = e^{r
+x}\)</span>，需要另一个与它线性无关的解。<br />
+有很多种方法可以求出这个线性无关解</p>
+<blockquote>
+<p>法一：<br />
+因为 <span class="math inline">\(y_2\)</span> 和 <span
+class="math inline">\(y_1\)</span> 线性无关，设 <span
+class="math inline">\(\frac{y_2}{y_1}=u(x)\)</span>，则 <span
+class="math inline">\(y_2=u(x)y_1\)</span><br />
+求导：</p>
+<p><span class="math display">\[\begin{aligned}
+     y_2&#39;&amp;=u&#39;(x)y_1+u(x)y_1&#39; \\
+     y_2&#39;&#39;&amp;=u&#39;&#39;(x)y_1+2u&#39;(x)y_1&#39;+u(x)y_1&#39;&#39;
+\end{aligned}\]</span></p>
+<p>代入 <span class="math inline">\(y&#39;&#39; + a y&#39; + b y =
+0\)</span>，得</p>
+<p><span
+class="math display">\[[u&#39;&#39;(x)y_1+2u&#39;(x)y_1&#39;+u(x)y_1&#39;&#39;]+a[u&#39;(x)y_1+u(x)y_1&#39;]+b[u(x)y_1]=0\]</span></p>
+<p>化简得：</p>
+<p><span class="math display">\[\begin{aligned}
+     \text{左式}
+     &amp;=u(x)(y_1&#39;&#39; + a y_1&#39; + b
+y_1)+u&#39;(x)(2y_1&#39;+ay_1)+ u&#39;&#39;(x) y_1 \\
+     &amp;=0+u&#39;(x)(2 y_1&#39;+a y_1)+ u&#39;&#39;(x) y_1 \\
+     &amp;=u&#39;(x)(2 y_1&#39;+a y_1)+ u&#39;&#39;(x) y_1 \\
+\end{aligned}\]</span></p>
+<p><span
+class="math inline">\(u&#39;&#39;y_1+u&#39;(2y_1&#39;+ay_1)=0\)</span>，由
+<span class="math inline">\(y_1=e^{rx}, r=-\frac{a}{2}\)</span>，有
+<span
+class="math inline">\(2y_1&#39;+ay_1=2re^{rx}+ae^{rx}=0\)</span><br />
+于是 <span class="math inline">\(u&#39;&#39;y_1=0\)</span>，则 <span
+class="math inline">\(u&#39;&#39;=0\)</span>，即 <span
+class="math inline">\(u=C_1x+C_2\)</span>。<br />
+取 <span class="math inline">\(C_1=1,C_2=0\)</span>，即 <span
+class="math inline">\(u(x)=x\)</span>
+（因为只需要一个线性无关的解即可）<br />
+因此 <span class="math inline">\(y_2 = x e^{rx}\)</span></p>
+</blockquote>
+<blockquote>
+<p>法二：<br />
+因为两个不同的齐次的解会有一个差值，而这个差值就决定了它是两个不同的齐次解，当两个不同齐次解趋近于相同时，就会导致差值趋近于0<br />
+因为差值极限是零，所以它的变化非常微小，为了把这种变化放大，所以我们用了一个同样趋近于零的分母，把这种变化放大了，也就是让微小变化变成一个不可忽视的变化，即研究变化的变化，也就是<strong>变化率</strong>，而求变化率就是求导<br />
+<img src="images/1.svg" alt="图1" /><br />
+<strong>这个变化率就是一个不同齐次解</strong><br />
+设 <span class="math inline">\(t=r_2 - r_1\)</span>，则 <span
+class="math inline">\(\dfrac{ e^{r_2 x} - e^{r_1 x} }{r_2 - r_1}=\dfrac{
+e^{(r_1 + t) x} - e^{r_1 x} }{t}=e^{r_1 x}\dfrac{e^{tx}-1
+}{t}\)</span><br />
+当 <span class="math inline">\(r_2 \to r_1\)</span>时（ <span
+class="math inline">\(r_1=r\)</span>），则 <span class="math inline">\(t
+\to 0\)</span>，所以 <span class="math inline">\(\lim\limits_{t \to 0}
+e^{r_1 x}\dfrac{e^{tx}-1 }{t} = e^{rx}x\)</span></p>
+</blockquote>
+<p>通解为：</p>
+<p><span class="math display">\[y = (C_1 + C_2 x) e^{r
+x}\]</span></p></li>
+<li><p>共轭复根 <span class="math inline">\(r = \alpha \pm
+i\beta\)</span>（<span class="math inline">\(\beta \neq
+0\)</span>）<br />
+由欧拉公式，则 <span class="math inline">\(e^{(\alpha + i\beta)x} =
+e^{\alpha x}(\cos \beta x + i \sin \beta
+x)\)</span>，可组合出实值解：</p>
+<blockquote>
+<p>设：<br />
+<span class="math display">\[\begin{aligned}
+     Y_1 &amp;= e^{(\alpha + i\beta)x} = e^{\alpha x}(\cos \beta x + i
+\sin \beta x) \\
+     Y_2 &amp;= e^{(\alpha - i\beta)x} = e^{\alpha x}(\cos \beta x - i
+\sin \beta x)
+\end{aligned}\]</span><br />
+则：<br />
+<span class="math display">\[\begin{aligned}
+     Y_1 + Y_2 &amp;= 2 e^{\alpha x} \cos \beta x \\
+     Y_1 - Y_2 &amp;= 2 i e^{\alpha x} \sin \beta x
+\end{aligned}\]</span><br />
+所以：<br />
+<span class="math display">\[\begin{aligned}
+     y_1 &amp;= \dfrac{Y_1 + Y_2}{2} = e^{\alpha x} \cos \beta x  \\
+     y_2 &amp;= \dfrac{Y_1 - Y_2}{2 i} = e^{\alpha x} \sin \beta x
+\end{aligned}\]</span></p>
+</blockquote>
+<p>通解为：</p>
+<p><span class="math display">\[y = e^{\alpha x}(C_1 \cos \beta x + C_2
+\sin \beta x)\]</span></p>
+<blockquote>
+<p><strong>注</strong>：根据题目场景，<span class="math inline">\(C_1,
+C_2\)</span> 为任意实数或者任意复数，若题目要求实解，则 <span
+class="math inline">\(C_1, C_2\)</span>为实数，若题目允许复数解，则
+<span class="math inline">\(C_1, C_2\)</span>为复数</p>
+</blockquote></li>
 </ol>
+<p><strong>对于 <span class="math inline">\(n\)</span>
+阶常系数齐次线性方程：</strong></p>
+<p><span class="math display">\[a_n y^{(n)} + a_{n-1} y^{(n-1)} + \cdots
++ a_0 y = 0,\]</span></p>
+<p>同样猜测 <span class="math inline">\(y =
+e^{rx}\)</span>，代入得到<strong>特征方程</strong>：</p>
+<p><span class="math display">\[a_n r^n + a_{n-1} r^{n-1} + \cdots + a_0
+= 0\]</span></p>
+<p>根据代数基本定理，这是一个 <span class="math inline">\(n\)</span>
+次代数方程，在复数域上恰有 <span class="math inline">\(n\)</span>
+个根（重根按重数计），根据解的情况，有四种情况：</p>
+<ul>
+<li>每个互异实根 <span class="math inline">\(r\)</span> 对应一个解 <span
+class="math inline">\(e^{r x}\)</span>。</li>
+<li>每个 <span class="math inline">\(k\)</span> 重实根 <span
+class="math inline">\(r\)</span> 对应 <span
+class="math inline">\(k\)</span> 个线性无关解：<span
+class="math inline">\(e^{r x}, x e^{r x}, \cdots, x^{k-1} e^{r
+x}\)</span>。</li>
+<li>每对互异共轭复根 <span class="math inline">\(\alpha \pm
+i\beta\)</span> 对应两个解：<span class="math inline">\(e^{\alpha x}
+\cos \beta x,e^{\alpha x} \sin \beta x\)</span></li>
+<li>每对 <span class="math inline">\(k\)</span> 重共轭复根 <span
+class="math inline">\(\alpha \pm i\beta\)</span> 对应 <span
+class="math inline">\(2k\)</span> 个解：<br />
+<span class="math inline">\(e^{\alpha x} \cos \beta x, x e^{\alpha x}
+\cos \beta x, \cdots, x^{k-1} e^{\alpha x} \cos \beta x\)</span>，<br />
+以及对应的正弦项，<br />
+<span class="math inline">\(e^{\alpha x} \sin \beta x, x e^{\alpha x}
+\sin \beta x, \cdots, x^{k-1} e^{\alpha x} \sin \beta x\)</span></li>
+</ul>
+<p>以上共得到 <span class="math inline">\(n\)</span>
+个线性无关解，其线性组合就是 <span class="math inline">\(n\)</span>
+阶常系数齐次线性微分方程的通解</p>
+<h2 id="其他方程化归">其他方程化归</h2>
+<p>伯努利方程，其中 <span class="math inline">\(n \neq 1\)</span>：</p>
+<p><span class="math display">\[y&#39; + P(x)\,y =
+Q(x)\,y^n\]</span></p>
+<p>书本上会用换元 <span class="math inline">\(z=y^{1-n}\)</span>
+，展示如何将非线性转化为线性，再求解这个</p>
+<p>但本文出发点在于，为什么是这样（即为什么想到令 <span
+class="math inline">\(z=y^{1-n}\)</span> 这样的换元）</p>
+<p>首先，这是非线性方程。<br />
+我们要把非线性化归为线性，就要让右边 <span
+class="math inline">\(y\)</span> 的次幂为0，可以两边同除 <span
+class="math inline">\(y^n\)</span></p>
+<p>则：</p>
+<p><span class="math display">\[y&#39;\cdot y^{-n} + P(x)\,y^{1-n} =
+Q(x)\]</span></p>
+<p>现在微分方程的出现 <span class="math inline">\(y&#39;\cdot
+y^{-n}\)</span>
+这样的非线性项，为了消除这个非线性项，我们可以把这个整体看成一个新函数。</p>
+<p>因为 <span class="math inline">\((y^{1-n})&#39;=(1-n)y^{-n}\cdot
+y&#39;\)</span>，所以上式两边同乘 <span
+class="math inline">\(1-n\)</span></p>
+<p><span class="math display">\[(y^{1-n})&#39; + (1-n)P(x)\,y^{1-n} =
+(1-n)Q(x)\]</span></p>
+<p>把 <span class="math inline">\(y^{1-n}\)</span> 整体打包换元成 <span
+class="math inline">\(z\)</span>，则：</p>
+<p><span class="math display">\[(z)&#39; + (1-n)P(x)\,z =
+(1-n)Q(x)\]</span></p>
+<p>现在已经是线性方程，求出 <span
+class="math inline">\(z\)</span>，再反代即可，不再赘述</p>
+<hr />
+<p>黎卡提方程：</p>
+<p><span class="math display">\[y&#39;=P(x)y^2+Q(x)y+R(x)\]</span></p>
+<p>书本上会设该方程的一个特解 <span
+class="math inline">\(y^*\)</span>，然后设通解 <span
+class="math inline">\(y=y^*+\dfrac{1}{u(x)}\)</span>，然后代入原方程，化简得
+<span
+class="math inline">\(u&#39;+(2P(x)y^*+Q(x))u+P(x)=0\)</span>，这是一个一阶线性微分方程</p>
+<p>但本文的出发点在于，为什么是这样？（即为什么想到令 <span
+class="math inline">\(y=y^*+\dfrac{1}{u(x)}\)</span> 这样的换元）</p>
+<p>首先，这是一个非线性方程。<br />
+我们观察，这个方程的非线性项来源于 <span
+class="math inline">\(y^2\)</span>，我们尝试通过一定手段把 <span
+class="math inline">\(y^2\)</span> 项消除。</p>
+<p>已知 <span class="math inline">\(y^*\)</span> 满足 <span
+class="math inline">\({y^*}&#39;=P(x){y^*}^2+Q(x)y^*+R(x)\)</span>，我们尝试做差，因为做差后可以用导数的差就是函数差的导数，将
+<span class="math inline">\(y&#39;-{y^*}&#39;\)</span>转化为<span
+class="math inline">\({y-y^*}&#39;\)</span></p>
+<p>因此令 <span class="math inline">\(z=y-y^*\)</span>，则 <span
+class="math inline">\((y-y^*)&#39;=P(x)(y^2-{y^*}^2)+Q(x)(y-y^*)\)</span>变成
+<span
+class="math inline">\(z&#39;=P(x)z\cdot(z+2y^*)+Q(x)z\)</span>，故而
+<span class="math inline">\(z&#39;-(2y^*\cdot
+P(x)+Q(x))z=P(x)z^2\)</span> 是一个伯努利方程</p>
+<p>而这个我们只需要再做一次换元 <span
+class="math inline">\(z=\dfrac{1}{u(x)}\)</span>，则 <span
+class="math inline">\(z&#39;=-\dfrac{u&#39;}{u^2}\)</span></p>
+<p>代入得 <span
+class="math inline">\(-\dfrac{u&#39;}{u^2}-(2y^*{P(x)}+Q(x))\dfrac{1}{u}=P(x)\dfrac{1}{u^2}\)</span></p>
+<p>化简得 <span
+class="math inline">\(u&#39;+(2y^*P(x)+Q(x))u+P(x)=0\)</span>，这是一个一阶线性微分方程，剩下不再赘述</p>
+<hr />
+<p>欧拉方程</p>
+<p><span
+class="math display">\[x^2y&#39;&#39;+pxy&#39;+qy=0\]</span></p>
+<p>书本上会用换元 <span
+class="math inline">\(x=e^t\)</span>，展示如何将变系数转化为常系数，再求解这个</p>
+<p>但本文出发点在于，为什么是这样？（即为什么想到令 <span
+class="math inline">\(x=e^t\)</span> 这样的换元）</p>
+<p>首先，这是一个变系数方程，分析式子，发现 <span
+class="math inline">\(x\)</span> 的次幂与 <span
+class="math inline">\(y\)</span> 的导数次幂相等，即有 <span
+class="math inline">\(x^2y&#39;&#39;,x^1y&#39;,x^0y\)</span>
+这样的结构。<br />
+如果我们能把这个整体化成一个函数的导数就好了，这样就是一个常系数方程</p>
+<p>根据：</p>
+<p><span class="math display">\[\begin{aligned}
+   xy&#39;
+   &amp;=x\cdot \dfrac{dy}{dx} \\[4pt]
+   &amp;= \dfrac{x}{dx} \cdot dy \\[4pt]
+   &amp;= \dfrac{1}{\dfrac{dx}{x} } \cdot dy \\[4pt]
+   &amp;= \dfrac{dy}{ d\ln x } \\[4pt]
+\end{aligned}\]</span></p>
+<p>把 <span class="math inline">\(\ln x\)</span>当成一个整体 <span
+class="math inline">\(t\)</span>，问题就变成了 <span
+class="math inline">\(y\)</span> 关于 <span
+class="math inline">\(t\)</span> 的微分方程（即令 <span
+class="math inline">\(t=\ln x\)</span>）</p>
+<p>因为这样 <span class="math inline">\(\dfrac{dy}{d\ln x}\)</span>
+变成了 <span class="math inline">\(\dfrac{dy}{dt}\)</span>，即：</p>
+<p><span class="math display">\[xy&#39; = \dfrac{dy}{dt}\]</span></p>
+<p>那对于 <span
+class="math inline">\(x^2y&#39;&#39;\)</span>，我们还需要再处理，因为
+<span class="math inline">\(y&#39;&#39; = \dfrac{d}{dx}\left(
+\dfrac{dy}{dx} \right) = \dfrac{d}{dx}\left( \dfrac{1}{x} \cdot
+\dfrac{dy}{dt} \right)\)</span></p>
+<blockquote>
+<p>注：这里用到了刚才的结果 <span class="math inline">\(\dfrac{dy}{dx} =
+\dfrac{1}{x} \cdot \dfrac{dy}{dt}\)</span></p>
+</blockquote>
+<p>继续求导（对 <span class="math inline">\(x\)</span> 求导时， <span
+class="math inline">\(\dfrac{1}{x}\)</span>和<span
+class="math inline">\(\dfrac{dy}{dt}\)</span> 都要分别对 <span
+class="math inline">\(x\)</span> 求导）：</p>
+<p><span class="math display">\[\begin{aligned}
+   y&#39;&#39;
+   &amp;= \frac{d}{dx}\left( \frac{1}{x} \cdot \frac{dy}{dt} \right)
+\\[4pt]
+   &amp;= \frac{d}{dx}\left( \frac{1}{x} \right) \cdot \frac{dy}{dt} +
+\frac{1}{x} \cdot \frac{d}{dx}\left( \frac{dy}{dt} \right)\\[4pt]
+   &amp;= -\frac{1}{x^2} \cdot \frac{dy}{dt} + \frac{1}{x} \cdot \left(
+\frac{1}{x} \cdot \frac{d^2y}{dt^2} \right) \\[4pt]
+   &amp;= \frac{1}{x^2}\left( \frac{d^2y}{dt^2} - \frac{dy}{dt} \right)
+\\[4pt]
+\end{aligned}\]</span></p>
+<blockquote>
+<p>注：第二项中，由链式法则：<span
+class="math inline">\(\dfrac{d}{dx}\left( \dfrac{dy}{dt} \right) =
+\dfrac{dt}{dx} \cdot \dfrac{d^2y}{dt^2} = \dfrac{1}{x} \cdot
+\dfrac{d^2y}{dt^2}\)</span></p>
+</blockquote>
+<p>因此：</p>
+<p><span class="math display">\[x^2 y&#39;&#39; = \frac{d^2y}{dt^2} -
+\frac{dy}{dt}\]</span></p>
+<blockquote>
+<p>或者写成导数的形式<br />
+<span class="math display">\[\begin{aligned}
+   y&#39;&#39;(x)
+   &amp;=[ y&#39;(x) ]&#39; \\[4pt]
+   \textnormal{因为}xy&#39;(x) &amp;= \dfrac{dy}{dt}=y&#39;(t) ，t=\ln x
+\\[4pt]
+   \textnormal{则}y&#39;(x) &amp;= \dfrac{1}{x} \cdot y&#39;(t) \\[4pt]
+   \textnormal{即}[ y&#39;(x) ]&#39; &amp;=[\dfrac{1}{x} \cdot
+y&#39;(t)]&#39; \\[4pt]
+   &amp;= [-\dfrac{1}{x^2} \cdot y&#39;(t) + \dfrac{1}{x} y&#39;&#39;(t)
+\cdot t&#39; ] \\[4pt]
+   &amp;= [-\dfrac{1}{x^2} \cdot y&#39;(t) + \dfrac{1}{x} y&#39;&#39;(t)
+\cdot (\ln x)&#39; ] \\[4pt]
+   &amp;= [-\dfrac{1}{x^2} \cdot y&#39;(t) + \dfrac{1}{x^2}
+y&#39;&#39;(t) ] \\[4pt]
+   &amp;= \dfrac{1}{x^2} \left[ y&#39;&#39;(t) - y&#39;(t) \right]
+\\[4pt]
+   \\
+   \textnormal{因此} y&#39;&#39;(x) &amp;= \dfrac{1}{x^2} \left[
+y&#39;&#39;(t) - y&#39;(t) \right] \\[4pt]
+\end{aligned}\]</span></p>
+</blockquote>
+<p>现在把 <span class="math inline">\(xy&#39;\)</span> 和 <span
+class="math inline">\(x^2y&#39;&#39;\)</span> 代入原方程 <span
+class="math inline">\(x^2y&#39;&#39;+pxy&#39;+qy=0\)</span>，每一项都变成了对
+<span class="math inline">\(t\)</span> 的导数：</p>
+<p><span class="math display">\[\left( \frac{d^2y}{dt^2} - \frac{dy}{dt}
+\right) + p\left( \frac{dy}{dt} \right) + qy = 0,\]</span></p>
+<p>整理得：</p>
+<p><span class="math display">\[\frac{d^2y}{dt^2} + (p-1)\frac{dy}{dt} +
+qy = 0\]</span></p>
+<p>即：</p>
+<p><span
+class="math display">\[y&#39;&#39;(t)+(p-1)y&#39;(t)+qy(t)=0\]</span></p>
+<p>这就是一个关于 <span class="math inline">\(t\)</span>
+的二阶常系数线性微分方程，求出 <span
+class="math inline">\(y(t)\)</span>，再代入 <span
+class="math inline">\(t=\ln x\)</span> 即可。</p>
+<blockquote>
+<p>若方程中出现 <span class="math inline">\((ax+b)^k y^{(k)}(x)\)</span>
+这种欧拉方程的推广形式，令 <span class="math inline">\(u =
+ax+b\)</span>，<span class="math inline">\(t = \ln
+u\)</span>，方法基本相同</p>
+</blockquote>
+<h2 id="封闭性">封闭性</h2>
+<p>求导运算对多项式，指数，三角函数封闭，且对多项式×指数、多项式×三角函数、指数×三角函数、指数×多项式×三角函数这种复合类型也封闭</p>
+<p>我们先证明这四种复合类型对求导是封闭的并推导出待定系数法怎么设这些形式的特解：</p>
+<ul>
+<li><p>多项式×指数：<br />
+设多项式最高次数为 <span class="math inline">\(m\)</span>，指数形式为
+<span class="math inline">\(e^{\lambda x}\)</span>，则设 <span
+class="math inline">\(y^*=(a_mx^m+\cdots+a_1x+a_0)\cdot e^{\lambda
+x}\)</span><br />
+<span class="math inline">\({y^*}&#39;=(ma_mx^{m-1}+\cdots+a_1)\cdot
+e^{\lambda x}+\lambda (a_mx^m+\cdots+a_1x+a_0)\cdot e^{\lambda
+x}\)</span><br />
+也就是说 <span class="math inline">\(y^*\)</span> 求导后的 <span
+class="math inline">\({y^*}&#39;\)</span>
+仍然是多项式×指数这一形式，多项式的最高次数可能变，但还是多项式<br />
+如果二阶常系数线性微分方程，其中 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式:<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=P(x)e^{\lambda
+x}\]</span><br />
+由于系数都是常数，且 <span class="math inline">\(P(x)e^{\lambda
+x}\)</span> 是多项式×指数。那么 <span
+class="math inline">\(y^*,{y^*}&#39;,{y^*}&#39;&#39;\)</span> 也一定是
+多项式×指数的形式<br />
+设 <span class="math inline">\(y^*=Q(x)e^{\lambda x}\)</span> （<span
+class="math inline">\(Q(x)\)</span> 是个次数待定的多项式），则：<br />
+<span class="math display">\[\begin{aligned}
+      {y^*}&#39;&amp;=Q&#39;(x)e^{\lambda x}+\lambda Q(x)e^{\lambda x}
+\\
+      {y^*}&#39;&#39;&amp;=Q&#39;&#39;(x)e^{\lambda x}+2\lambda
+Q&#39;(x)e^{\lambda x}+\lambda^2 Q(x)e^{\lambda x}
+  \end{aligned}\]</span><br />
+代入原方程，则：<br />
+<span class="math display">\[Q&#39;&#39;(x) + (2\lambda+a)Q&#39;(x) +
+(\lambda^2+a\lambda+b)Q(x)=P(x)\]</span></p>
+<ul>
+<li>若 <span class="math inline">\(\lambda\)</span> 不是特征根，则 <span
+class="math inline">\(\lambda^2+a\lambda+b \neq 0\)</span>，那么 <span
+class="math inline">\(P(x)\)</span> 就和 <span
+class="math inline">\(Q(x)\)</span> 是同次多项式，由于 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式，那么 <span
+class="math inline">\(Q(x)\)</span> 也是 <span
+class="math inline">\(m\)</span> 次多项式</li>
+<li>若 <span class="math inline">\(\lambda\)</span> 是一重特征根，则
+<span class="math inline">\(\lambda^2+a\lambda+b=0\)</span>，<span
+class="math inline">\(2\lambda+a \neq 0\)</span>，那么 <span
+class="math inline">\(P(x)\)</span> 就和 <span
+class="math inline">\(Q&#39;(x)\)</span> 是同次多项式，由于 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式，那么 <span
+class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m+1\)</span> 次多项式</li>
+<li>若 <span class="math inline">\(\lambda\)</span> 是二重特征根，则
+<span class="math inline">\(\lambda^2+a\lambda+b=0\)</span>，<span
+class="math inline">\(2\lambda+a=0\)</span>，那么 <span
+class="math inline">\(P(x)\)</span> 就和 <span
+class="math inline">\(Q&#39;&#39;(x)\)</span> 是同次多项式，由于 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式，那么 <span
+class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m+2\)</span> 次多项式</li>
+</ul>
+<blockquote>
+<p>实际上是特征根时，只要乘上 <span class="math inline">\(x^k\)</span>
+（<span class="math inline">\(k\)</span>
+是特征根重数）即可，不必待定完整的 <span
+class="math inline">\(m+k\)</span> 次多项式（所谓的特征根重数就是 <span
+class="math inline">\(\lambda\)</span>
+是特征根相同的个数，如果特征根有一个根和 <span
+class="math inline">\(\lambda\)</span> 相同，特征根重数就是 <span
+class="math inline">\(1\)</span>，有两个相同重数就是 <span
+class="math inline">\(2\)</span>，一个都不相同就是 <span
+class="math inline">\(0\)</span>）<br />
+为什么呢？思考一下，因为 <span class="math inline">\(\lambda\)</span> 是
+<span class="math inline">\(k\)</span> 重特征根，那么齐次通解一定会有
+<span class="math inline">\(C_1e^{\lambda x}+\cdots+C_kx^{k-1}e^{\lambda
+x}\)</span>，如一重特征根，齐次通解中一定有 <span
+class="math inline">\(C_1e^{\lambda
+x}\)</span>，二重特征根，齐次通解中一定有 <span
+class="math inline">\(C_1e^{\lambda x}+C_2xe^{\lambda
+x}\)</span>。<br />
+如果待定完整的 <span class="math inline">\(m+k\)</span>
+次多项式，实际上低于 <span class="math inline">\(k\)</span>
+次的项都是齐次解，会被任意常数吸收。<br />
+比如是一重特征根，齐次通解有 <span class="math inline">\(C_1e^{\lambda
+x}\)</span>，待定 <span class="math inline">\(m+1\)</span>
+次多项式时，<span
+class="math inline">\(y^*=(a_{m+1}x^{m+1}+\cdots+a_1x+a_0)e^{\lambda
+x}=(a_{m+1}x^{m+1}+\cdots+a_1x)e^{\lambda x}+a_0e^{\lambda
+x}\)</span>，<span class="math inline">\(a_0e^{\lambda x}\)</span>
+实际上就是齐次解，会被任意常数吸收，所以没必要待定出来，所以只要待定
+<span class="math inline">\(y^*=x^kQ(x)e^{\lambda x}\)</span> （<span
+class="math inline">\(k\)</span> 是特征根重数，<span
+class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式）</p>
+</blockquote></li>
+<li><p>多项式×三角函数：<br />
+可以利用欧拉公式把三角函数变成复指数，然后就可以化归为第一种形式：多项式×指数了。<br />
+如果非齐次项是 <span class="math inline">\(P(x)\sin{\beta x}\)</span> 或
+<span class="math inline">\(P(x)\cos{\beta
+x}\)</span>，那么只要先求这个方程对应的复方程 <span
+class="math inline">\(P(x)e^{i\beta x}\)</span>
+的特解，再根据是正弦还是余弦，求特解的虚部还是实部</p>
+<blockquote>
+<p>为什么能取实部、虚部？<br />
+方程 <span class="math inline">\(y&#39;&#39;+ay&#39;+by=P(x)\cos \beta
+x\)</span> 或 <span
+class="math inline">\(y&#39;&#39;+ay&#39;+by=P(x)\sin \beta x\)</span>
+是<strong>实系数</strong>的：左边只对函数求导、乘常数、相加，不含复数，是实系数线性运算<br />
+对任意复数 <span
+class="math inline">\(Y=u+iv\)</span>，利用线性性，可以让实系数线性算子
+<span class="math inline">\(L\)</span> 作用时实部与虚部分开：<br />
+<span
+class="math display">\[L(Y)=L(u+iv)=L(u)+L(iv)=L(u)+i\,L(v)\]</span><br />
+对 <span class="math inline">\(L(Y)\)</span> 取实部实际就是对 <span
+class="math inline">\(L(u)+i\,L(v)\)</span> 取实部，右边的实部就是 <span
+class="math inline">\(L(u)\)</span>，其中 <span
+class="math inline">\(u\)</span> 就是 <span
+class="math inline">\(Y\)</span> 的实部 ，即 <span
+class="math inline">\(\operatorname{Re}(L(Y))=L(\operatorname{Re}Y)\)</span><br />
+也就是<strong>先被算子作用再取实部，等于先取实部再被算子作用</strong>：<br />
+<span
+class="math display">\[\operatorname{Re}(L(Y))=L(\operatorname{Re}Y)\]</span><br />
+虚部同理<br />
+<span
+class="math display">\[\operatorname{Im}(L(Y))=L(\operatorname{Im}Y)\]</span><br />
+复方程右边的 <span class="math inline">\(P(x)e^{i\beta x}=P(x)(\cos
+\beta x+i\sin \beta x)\)</span>，实部是 <span
+class="math inline">\(P(x)\cos \beta x\)</span>、虚部是 <span
+class="math inline">\(P(x)\sin \beta x\)</span>。两边取实部：<br />
+<span
+class="math display">\[L(\operatorname{Re}Y)=\operatorname{Re}(P(x) e^{i
+\beta x})=P(x)\cos \beta x\]</span><br />
+这就是原 <span class="math inline">\(\cos\)</span> 型方程，所以 <span
+class="math inline">\(\operatorname{Re}Y\)</span> 是它的特解。<br />
+取虚部同理得 <span class="math inline">\(L(\operatorname{Im}Y)=P(x)\sin
+\beta x\)</span>。<br />
+取实部对应 <span class="math inline">\(\cos\)</span> 型、取虚部对应
+<span class="math inline">\(\sin\)</span>
+型，来自实系数线性算子作用与取实部、取虚部可交换。</p>
+</blockquote>
+<p>对实多项式×复指数来说，第一种形式的结论也适用。只不过对应的封闭族是复多项式×复指数，因为实多项式×复指数对求导并不封闭，求导后，多项式的系数就是复数，变成复多项式了，所以对应的特解应该设成复多项式×复指数。</p>
+<p>对于二阶常系数非齐次线性微分方程，其中 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实系数多项式<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=P(x)\cos \beta
+x\]</span><br />
+对应的复方程是：<br />
+<span class="math display">\[Y&#39;&#39;+aY&#39;+bY=P(x)e^{i\beta
+x}\]</span><br />
+根据封闭性，设 <span class="math inline">\(Y^*=Q(x)e^{i\beta x}\)</span>
+（<span class="math inline">\(Q(x)\)</span>
+是次数待定的复多项式，把实多项式和虚多项式分离，<span
+class="math inline">\(Q(x)=U(x)+iV(x)\)</span>，<span
+class="math inline">\(U(x),V(x)\)</span> 都是和 <span
+class="math inline">\(Q(x)\)</span> 同次的实多项式）<br />
+<span class="math display">\[\begin{aligned}
+  Y^* &amp;= e^{i\beta x} Q(x) \\
+  &amp;= (\cos\beta x + i\sin\beta x)(U(x) + i V(x)) \\
+  &amp;= (U(x) \cos\beta x - V(x) \sin\beta x)+i(U(x) \sin\beta x + V(x)
+\cos\beta x)
+  \end{aligned}\]</span><br />
+原方程是 <span class="math inline">\(\cos \beta
+x\)</span>，那么取复特解的实部，若原方程是 <span
+class="math inline">\(\sin \beta x\)</span>，那么取复特解的虚部</p>
+<p>形式二同样要考虑是否是特征根，只不过要考虑的是 <span
+class="math inline">\(i\beta\)</span> 是不是特征根（因为此时的 <span
+class="math inline">\(\lambda\)</span> 是复指数的 <span
+class="math inline">\(\lambda\)</span> 了）</p>
+<ul>
+<li>如果 <span class="math inline">\(i\beta\)</span> 不是特征根，那么
+<span class="math inline">\(P(x)\)</span> 与 <span
+class="math inline">\(Q(x)\)</span> 是同次的，<span
+class="math inline">\(U(x),V(x)\)</span> 是 <span
+class="math inline">\(m\)</span>
+次实多项式，因此原方程的特解形式应该是两个 <span
+class="math inline">\(m\)</span>
+次多项式分别和正余弦相乘再相加，这两个多项式就用 <span
+class="math inline">\(u(x),v(x)\)</span> 表示<br />
+那么只要待定 <span class="math inline">\(y^*=u(x)\cos \beta x+v(x) \sin
+\beta x\)</span>（<span class="math inline">\(u(x),v(x)\)</span> 是
+<span class="math inline">\(m\)</span> 次的实多项式）</li>
+<li>如果 <span class="math inline">\(i\beta\)</span>
+是特征根，那么就待定 <span class="math inline">\(y^*=x(u(x)\cos \beta
+x+v(x) \sin \beta x)\)</span>（<span
+class="math inline">\(u(x),v(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实多项式）</li>
+</ul>
+<blockquote>
+<p>因为实系数的特征方程的特征根如果是复数，那么总是成对出现，对于二阶来说，不可能有二重的，所以只有乘
+<span class="math inline">\(x\)</span> 的</p>
+</blockquote></li>
+<li><p>指数×三角函数：<br />
+可以利用欧拉公式把三角函数变成复指数，然后就可以化归为第一种形式：多项式×指数了。<br />
+如果非齐次项是 <span class="math inline">\(e^{\lambda x}\cos \beta
+x\)</span> 或 <span class="math inline">\(e^{\lambda x}\sin \beta
+x\)</span>，对应复方程的非齐次项是 <span
+class="math inline">\(e^{(\lambda+i\beta)x}\)</span>，这里的多项式是常数
+<span class="math inline">\(1\)</span></p>
+<p>对于实常数×复指数来说，第一种形式的结论也适用。只不过对应的封闭族是复常数×复指数，因为实常数×复指数对求导并不封闭，求导后，常数就是复数，所以对应的特解应该设成复常数×复指数。</p>
+<p>对于二阶常系数非齐次线性微分方程<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=e^{\lambda x}\cos
+\beta x\]</span><br />
+对应的复方程是：<br />
+<span
+class="math display">\[Y&#39;&#39;+aY&#39;+bY=e^{(\lambda+i\beta)x}\]</span><br />
+根据封闭性，设 <span
+class="math inline">\(Y^*=De^{(\lambda+i\beta)x}\)</span>（<span
+class="math inline">\(D\)</span> 是复常数，可写成 <span
+class="math inline">\(D=D_1+iD_2\)</span>）<br />
+<span class="math display">\[\begin{aligned}
+  Y^*&amp;=De^{(\lambda+i\beta)x} \\
+  &amp;=(D_1 + i D_2) e^{\lambda x}(\cos\beta x + i\sin\beta x) \\
+  &amp;= e^{\lambda x}\big[ (D_1\cos\beta x - D_2\sin\beta x) +
+i\,(D_1\sin\beta x + D_2\cos\beta x) \big]
+  \end{aligned}\]</span><br />
+原方程是 <span class="math inline">\(\cos \beta
+x\)</span>，那么取复特解的实部，若原方程是 <span
+class="math inline">\(\sin \beta x\)</span>，那么取复特解的虚部</p>
+<p>形式三同样要考虑是否是特征根，只不过要考虑的是 <span
+class="math inline">\(\lambda+i\beta\)</span> 是不是特征根。</p>
+<ul>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+不是特征根，那么待定 <span class="math inline">\(y^*=(d_1 \cos \beta
+x+d_2 \sin \beta x)e^{\lambda x}\)</span></li>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+是特征根，那么待定 <span class="math inline">\(y^*=x(d_1 \cos \beta
+x+d_2 \sin \beta x)e^{\lambda x}\)</span></li>
+</ul></li>
+<li><p>指数×多项式×三角函数：<br />
+可以利用欧拉公式把三角函数变成复指数，然后就可以化归为第一种形式：多项式×指数了。<br />
+如果非齐次项是 <span class="math inline">\(P(x)e^{\lambda x}\cos \beta
+x\)</span> 或 <span class="math inline">\(P(x)e^{\lambda x}\sin \beta
+x\)</span>，对应复方程的非齐次项是 <span
+class="math inline">\(P(x)e^{(\lambda+i\beta)x}\)</span></p>
+<p>实多项式×复指数不封闭，特解设复多项式×复指数。</p>
+<p>对于二阶常系数非齐次线性微分方程，其中 <span
+class="math inline">\(P(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实系数多项式<br />
+<span class="math display">\[y&#39;&#39;+ay&#39;+by=P(x)e^{\lambda
+x}\cos \beta x\]</span><br />
+对应的复方程是：<br />
+<span
+class="math display">\[Y&#39;&#39;+aY&#39;+bY=P(x)e^{(\lambda+i\beta)x}\]</span><br />
+根据封闭性，设 <span class="math inline">\(Y^*=Q(x)e^{(\lambda+i\beta)
+x}\)</span> （<span class="math inline">\(Q(x)\)</span>
+是次数待定的复多项式，把实多项式和虚多项式分离，<span
+class="math inline">\(Q(x)=U(x)+iV(x)\)</span>，<span
+class="math inline">\(U(x),V(x)\)</span> 都是和 <span
+class="math inline">\(Q(x)\)</span> 同次的实多项式）<br />
+<span class="math display">\[\begin{aligned}
+  Y^* &amp;= e^{(\lambda+i\beta) x} Q(x) \\
+  &amp;= e^{\lambda x}(\cos\beta x + i\sin\beta x)(U(x) + i V(x)) \\
+  &amp;= e^{\lambda x}[(U(x) \cos\beta x - V(x) \sin\beta x)+i(U(x)
+\sin\beta x + V(x) \cos\beta x)]
+  \end{aligned}\]</span><br />
+原方程是 <span class="math inline">\(\cos \beta
+x\)</span>，那么取复特解的实部，若原方程是 <span
+class="math inline">\(\sin \beta x\)</span>，那么取复特解的虚部</p>
+<p>形式四同样要考虑是否是特征根，只不过要考虑的是 <span
+class="math inline">\(\lambda+i\beta\)</span> 是不是特征根。</p>
+<ul>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+不是特征根，那么待定 <span class="math inline">\(y^*=(u(x)\cos \beta
+x+v(x) \sin \beta x)e^{\lambda x}\)</span>（<span
+class="math inline">\(u(x),v(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实多项式）</li>
+<li>如果 <span class="math inline">\(\lambda+i\beta\)</span>
+是特征根，那么待定 <span class="math inline">\(y^*=x(u(x)\cos \beta
+x+v(x) \sin \beta x)e^{\lambda x}\)</span>（<span
+class="math inline">\(u(x),v(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次的实多项式）</li>
+</ul></li>
+</ul>
+<p>实际上上面的并不局限于二阶常系数线性微分方程，一般的，对于 <span
+class="math inline">\(n\)</span>
+阶常系数线性方程也适用。只不过特征根的重数 <span
+class="math inline">\(k\)</span> 范围就变了，可以从 <span
+class="math inline">\(0\)</span> 到 <span
+class="math inline">\(n\)</span>
+（如果是复数特征根，由于复根成对，重数应该为 <span
+class="math inline">\(0\)</span> 到 <span class="math inline">\(\lfloor
+\frac{n}{2} \rfloor\)</span>），特解形式一样，只不过考虑特征根乘上 <span
+class="math inline">\(x^k\)</span></p>
+<h2 id="微分算子法">微分算子法</h2>
+<p>把求导运算 <span class="math inline">\(\frac{d}{dx}\)</span> 记为算子
+<span class="math inline">\(D\)</span>，则 <span
+class="math inline">\(Dy = y&#39;\)</span>，<span
+class="math inline">\(D^2 y = y&#39;&#39;\)</span>，<span
+class="math inline">\(\cdots\)</span>，<span class="math inline">\(D^n y
+= y^{(n)}\)</span></p>
+<p>于是常系数线性微分方程：<span
+class="math inline">\(a_ny^{(n)}+\cdots+a_1y&#39;+a_0y=f(x)\)</span>
+可以写成 <span class="math inline">\(P(D)y=f(x)\)</span>（其中 <span
+class="math inline">\(P(D)=a_n D^n + \cdots + a_1 D + a_0\)</span>
+是一个关于 <span class="math inline">\(D\)</span> 的多项式）</p>
+<p><span class="math inline">\(P(D)y\)</span> 表示的是把 <span
+class="math inline">\(a_ny^{(n)}+\cdots+a_1y&#39;+a_0y\)</span>
+封装成更简洁的形式。</p>
+<p>现在分析当非齐次项分别为纯指数，指数乘多项式这两类</p>
+<ul>
+<li><p>纯指数：<br />
+此时 <span class="math inline">\(P(D)y=e^{\lambda x}\)</span>，要求出
+<span class="math inline">\(y\)</span>，就是求 <span
+class="math inline">\(P^{-1}(D)e^{\lambda x}\)</span>。</p>
+<blockquote>
+<p><span class="math inline">\(P^{-1}(D)\)</span>
+不是算子多项式的倒数，而是求特解的形式逆，形式上可以写成 <span
+class="math inline">\(\dfrac{1}{P(D)}\)</span>，但不是真的除法</p>
+</blockquote>
+<p>由于 <span class="math inline">\(De^{\lambda x}=\lambda e^{\lambda
+x}\)</span>，<span class="math inline">\(D^2e^{\lambda x}=\lambda^2
+e^{\lambda x}\)</span>，<span
+class="math inline">\(\cdots\)</span>，<span
+class="math inline">\(D^ke^{\lambda x}=\lambda^k e^{\lambda
+x}\)</span>。<br />
+因此：<br />
+<span class="math display">\[\begin{aligned}
+      P(D) e^{\lambda x} &amp;= (a_n D^n + \cdots + a_1 D + a_0)
+e^{\lambda x} \\
+      &amp;= a_n \lambda^n e^{\lambda x} + \cdots + a_1 \lambda
+e^{\lambda x} + a_0 e^{\lambda x} \\
+      &amp;= (a_n \lambda^n + \cdots + a_1 \lambda + a_0) e^{\lambda x}
+\\
+      &amp;= P(\lambda) e^{\lambda x}
+  \end{aligned}\]</span><br />
+所以<br />
+<span class="math display">\[P(D) e^{\lambda x}=P(\lambda) e^{\lambda
+x}\]</span></p>
+<blockquote>
+<ul>
+<li>当 <span class="math inline">\(P(\lambda) \neq 0\)</span> 时，则
+<span class="math inline">\(P(D)(\dfrac{e^{\lambda x}}{P(\lambda)}) =
+e^{\lambda x}\)</span>，即 <span
+class="math inline">\(P^{-1}(D)e^{\lambda x}=\dfrac{e^{\lambda
+x}}{P(\lambda)}\)</span></li>
+<li>当 <span class="math inline">\(P(\lambda) = 0\)</span>，<span
+class="math inline">\(P&#39;(\lambda) \neq 0\)</span> 时，由于 <span
+class="math inline">\(P(D) e^{\lambda x}=P(\lambda) e^{\lambda
+x}\)</span> 是关于 <span class="math inline">\(\lambda\)</span>
+的恒等式，该式两边对 <span class="math inline">\(\lambda\)</span>
+求导：<span class="math inline">\(P(D) \big( x e^{\lambda x} \big) =
+P&#39;(\lambda) e^{\lambda x} + P(\lambda) \cdot x e^{\lambda
+x}\)</span>，又由于 <span class="math inline">\(P(\lambda) =
+0\)</span>，则 <span class="math inline">\(P(D) \big( x e^{\lambda x}
+\big) = P&#39;(\lambda) e^{\lambda x}\)</span>，即 <span
+class="math inline">\(P^{-1}(D)e^{\lambda x}=\dfrac{xe^{\lambda
+x}}{P&#39;(\lambda)}\)</span></li>
+<li>当 <span
+class="math inline">\(P(\lambda)=P&#39;(\lambda)=\cdots=P^{(k-1)}(\lambda)=0\)</span>，<span
+class="math inline">\(P^{(k)}(\lambda)\neq 0\)</span> 时，则 <span
+class="math inline">\(P^{-1}(D)e^{\lambda x}=\dfrac{x^ke^{\lambda
+x}}{P^{(k)}(\lambda)}\)</span><br />
+即：<br />
+<span class="math display">\[\frac{1}{P(D)} e^{\lambda x} =
+\frac{1}{P^{(k)} (\lambda)} x^{k} e^{\lambda x}\]</span></li>
+</ul>
+</blockquote>
+<blockquote>
+<strong>封装了什么？</strong><br />
+这是待定系数法中特征根乘 <span class="math inline">\(x^k\)</span>
+规则的另一种阐述
+<ul>
+<li>单根时，设 <span class="math inline">\(y^* = A x e^{\lambda
+x}\)</span>，代入后所有含 <span class="math inline">\(A e^{\lambda
+x}\)</span> 的项抵消，剩下 <span class="math inline">\(A P&#39;(\lambda)
+e^{\lambda x} = e^{\lambda x}\)</span>，解出 <span
+class="math inline">\(A = 1/P&#39;(\lambda)\)</span><br />
+</li>
+<li>二重根时，设 <span class="math inline">\(y^*=A x^2 e^{\lambda
+x}\)</span>，同样消去低阶项，系数由 <span
+class="math inline">\(P&#39;&#39;(\lambda)\)</span> 相关<br />
+算子法直接通过对 <span class="math inline">\(\lambda\)</span>
+求导一步完成“升次—比较系数”全过程，无需待定系数和比对系数</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>例1：<span class="math inline">\(y&#39;&#39; - 3y&#39; + 2y =
+e^{2x}\)</span>。<br />
+<span class="math inline">\(\lambda=2\)</span>，<span
+class="math inline">\(P(\lambda)=P(2)\)</span><br />
+<span class="math inline">\(P(D)=D^2-3D+2\)</span>，<span
+class="math inline">\(P(2)=0\)</span>，<br />
+求导 <span class="math inline">\(P&#39;(D)=2D-3\)</span>，<span
+class="math inline">\(P&#39;(2)=1\neq 0\)</span>。<br />
+<span class="math display">\[\begin{aligned}
+      y_p
+      &amp;= \dfrac{1}{P&#39;(2) }\, x\cdot e^{2x} \\[4pt]
+      &amp;= \dfrac{1}{1} \, x\cdot e^{2x} \\[4pt]
+      &amp;= x e^{2x} \\[4pt]
+  \end{aligned}\]</span><br />
+例2：<span class="math inline">\(y&#39;&#39; - 2y&#39; + y =
+e^{x}\)</span>。<br />
+<span class="math inline">\(\lambda=1\)</span>，<span
+class="math inline">\(P(\lambda)=P(1)\)</span><br />
+<span class="math inline">\(P(D)=(D-1)^2\)</span>，<span
+class="math inline">\(P(1)=0\)</span><br />
+求导 <span class="math inline">\(P&#39;(D)=2(D-1)\)</span>，<span
+class="math inline">\(P&#39;(1)=0\)</span><br />
+求导 <span class="math inline">\(P&#39;&#39;(D)=2\)</span>，<span
+class="math inline">\(P&#39;&#39;(1)=2 \neq 0\)</span>，<br />
+故：<br />
+<span class="math display">\[\begin{aligned}
+      y_p &amp;= \dfrac{1}{P&#39;&#39;(1) }\, x^2 \cdot e^{x} \\[4pt]
+      &amp;= \dfrac{1}{2}\, x^2  e^{x} \\[4pt]
+  \end{aligned}\]</span></p>
+</blockquote></li>
+<li><p>指数乘多项式：<br />
+此时 <span class="math inline">\(P(D)y=Q(x)e^{\lambda x}\)</span>（<span
+class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式），要求出 <span
+class="math inline">\(y\)</span>，就是求 <span
+class="math inline">\(P^{-1}(D)Q(x)e^{\lambda x}\)</span>。</p>
+<p>由于 <span class="math inline">\(D(e^{\lambda x} Q(x)) = e^{\lambda
+x}(D+\lambda)Q(x)\)</span>，<span class="math inline">\(D^2(e^{\lambda
+x} Q(x)) = e^{\lambda x}(D+\lambda)^2 Q(x)\)</span>，<span
+class="math inline">\(\cdots\)</span>，<span
+class="math inline">\(D^k(e^{\lambda x} Q(x)) = e^{\lambda x}
+(D+\lambda)^k Q(x)\)</span>。<br />
+因此 <span class="math inline">\(P(D)(e^{\lambda x} Q(x)) = e^{\lambda
+x} P(D+\lambda) Q(x)\)</span><br />
+所以 <span class="math inline">\(P^{-1}(D)(e^{\lambda x} Q(x)) =
+e^{\lambda x} P^{-1}(D+\lambda) Q(x)\)</span></p>
+<blockquote>
+<p>现在 <span class="math inline">\(\dfrac{1}{P(D+\lambda)}\)</span>
+是一个关于 <span class="math inline">\(D\)</span> 的有理分式。<br />
+因为 <span class="math inline">\(Q(x)\)</span> 是 <span
+class="math inline">\(m\)</span> 次多项式，<span
+class="math inline">\(D^{m+1} Q(x) = 0\)</span>，所以我们只需将 <span
+class="math inline">\(\dfrac{1}{P(D+\lambda)}\)</span> 按 <span
+class="math inline">\(D\)</span> 的升幂展开到 <span
+class="math inline">\(D^m\)</span>
+项（用多项式除法或形式级数），然后每一项直接对多项式求导即可</p>
+</blockquote>
+<blockquote>
+形式级数计算 <span
+class="math inline">\(\dfrac{1}{P(D+\lambda)}\)</span>
+<ul>
+<li>若 <span class="math inline">\(\lambda\)</span> 不是特征根时，<span
+class="math inline">\(P(\lambda)\neq 0\)</span><br />
+将 <span class="math inline">\(P(D+\lambda)\)</span>
+写成常数项加高阶项的形式：<br />
+<span class="math display">\[P(D+\lambda) = P(\lambda) +
+S(D)\]</span><br />
+其中 <span class="math inline">\(S(D)\)</span> 是 <span
+class="math inline">\(D\)</span> 的幂次 <span class="math inline">\(\ge
+1\)</span> 的项之和。<br />
+则：<br />
+<span class="math display">\[\frac{1}{P(D+\lambda)} =
+\frac{1}{P(\lambda)} \cdot \frac{1}{1 +
+\frac{S(D)}{P(\lambda)}}\]</span><br />
+利用 <span class="math inline">\(\dfrac{1}{1+u} = 1 - u + u^2 - u^3 +
+\cdots\)</span>（形式级数）：<br />
+<span class="math display">\[\frac{1}{P(D+\lambda)} =
+\frac{1}{P(\lambda)} \left( 1 - \frac{S(D)}{P(\lambda)} +
+\left(\frac{S(D)}{P(\lambda)}\right)^2 - \cdots \right)\]</span><br />
+截断到 <span class="math inline">\(D^m\)</span> 项即可。<br />
+<strong>例</strong>：计算 <span
+class="math inline">\(\dfrac{1}{(D+1)^2}\)</span> 展开到 <span
+class="math inline">\(D^2\)</span> 项。<br />
+<span class="math inline">\(P(D+\lambda) = (D+1)^2 = 1 + 2D +
+D^2\)</span>，<span class="math inline">\(P(\lambda)=1\)</span>，<span
+class="math inline">\(S(D)=2D + D^2\)</span>。<br />
+<span class="math display">\[\dfrac{1}{(D+1)^2} = \dfrac{1}{1 + (2D +
+D^2)} = 1 - (2D + D^2) + (2D + D^2)^2 - \cdots\]</span><br />
+截断到 <span class="math inline">\(D^2\)</span>：<span
+class="math inline">\(1 - 2D+3D^2\)</span>。<br />
+作用在 <span class="math inline">\(x^2\)</span> 上：<span
+class="math inline">\((1 - 2D+3D^2)x^2 = x^2-2(2x)+3\times
+2=x^2-4x+6\)</span>。</li>
+<li>若 <span class="math inline">\(\lambda\)</span> 是特征根时，<span
+class="math inline">\(P(\lambda)=0\)</span><br />
+此时 <span class="math inline">\(P(D+\lambda)\)</span> 的常数项 <span
+class="math inline">\(P(\lambda)\)</span>为零，需要先提取 <span
+class="math inline">\(D\)</span> 的公因子。<br />
+设 <span class="math inline">\(\lambda\)</span> 是 <span
+class="math inline">\(k\)</span> 重特征根，则 <span
+class="math inline">\(P(D+\lambda)\)</span> 可写为 <span
+class="math inline">\(D^k \cdot R(D)\)</span>，其中 <span
+class="math inline">\(R(0) \neq 0\)</span>。<br />
+此时 <span class="math inline">\(\dfrac{1}{P(D+\lambda)} =
+\dfrac{1}{D^k} \cdot \dfrac{1}{R(D)}\)</span>，其中 <span
+class="math inline">\(\dfrac{1}{D^k}\)</span> 表示 <span
+class="math inline">\(k\)</span> 次积分，而 <span
+class="math inline">\(\dfrac{1}{R(D)}\)</span> 再用上面的方法计算<br />
+例：计算 <span class="math inline">\(\dfrac{1}{D^2 + D}\)</span>
+的升幂展开到 <span class="math inline">\(D\)</span> 项。<br />
+<span class="math display">\[\dfrac{1}{D^2 + D} = \dfrac{1}{D} \cdot
+\dfrac{1}{1 + D} = \dfrac{1}{D} \cdot (1 - D + D^2 -
+\cdots)\]</span><br />
+截断到 <span class="math inline">\(D\)</span>：<span
+class="math inline">\(\dfrac{1}{D} - 1 + D\)</span>。<br />
+作用在 <span class="math inline">\(x\)</span> 上：<span
+class="math inline">\(\dfrac{1}{D}x - 1\cdot x + Dx = \dfrac{x^2}{2} - x
++ 1\)</span>。<br />
+也可以只把 <span class="math inline">\(\dfrac{1}{1 + D}\)</span> 展开到
+<span class="math inline">\(D\)</span><br />
+<span class="math display">\[\dfrac{1}{D^2 + D} = \dfrac{1}{D} \cdot
+\dfrac{1}{1 + D} = \dfrac{1}{D} \cdot (1 - D + \cdots)\]</span><br />
+截断到 <span class="math inline">\(D\)</span>：<span
+class="math inline">\(\dfrac{1}{D} - 1\)</span>。<br />
+作用在 <span class="math inline">\(x\)</span> 上：<span
+class="math inline">\(\dfrac{1}{D}x - 1\cdot x = \dfrac{x^2}{2} -
+x\)</span>。<br />
+相差常数项不会影响，因为我们求的是特解</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>封装了什么？</strong><br />
+计算 <span class="math inline">\(\dfrac{1}{P(D+\lambda)}\)</span>
+是一个代数操作。<br />
+这相当于把“设 <span class="math inline">\(Q(x)\)</span> → 代入 →
+比较系数 → 解方程组”这一整套流程，封装成了“展开算子 →
+逐项求导”的计算。</p>
+</blockquote>
+<p>实际上这里的指数也可以是复指数，所以遇到三角函数就用欧拉公式变成复指数再用微分算子法即可。</p></li>
+</ul>
+<hr />
+<p>其实欧拉方程也可以用微分算子法，但这个的算子定义要变一下</p>
+<p>设欧拉方程的一般形式为：<br />
+<span class="math display">\[a_n x^n y^{(n)}(x) + a_{n-1} x^{n-1}
+y^{(n-1)}(x) + \cdots + a_1 x y&#39;(x) + a_0 y(x) = f(x)\]</span></p>
+<p>观察表达式 <span class="math inline">\(x y&#39;(x)\)</span>：<br />
+<span class="math display">\[x y&#39;= x \cdot \dfrac{dy}{dx} =
+\dfrac{dy}{\dfrac{dx}{x}} = \dfrac{dy}{d(\ln x)}\]</span></p>
+<p>这个变形揭示了：<span class="math inline">\(y\)</span> 对 <span
+class="math inline">\(x\)</span> 求导再乘 <span
+class="math inline">\(x\)</span>，等价于对 <span
+class="math inline">\(\ln x\)</span> 求导。</p>
+<p>于是我们令 <span class="math inline">\(t = \ln x\)</span>（即 <span
+class="math inline">\(x = e^t\)</span>），则 <span
+class="math inline">\(y(x)=y(e^t)\)</span>，然后 <span
+class="math inline">\(y(e^t)\)</span> 记作 <span
+class="math inline">\(Y(t)\)</span>，再定义算子：<span
+class="math inline">\(D = \frac{d}{dt}\)</span>，则上述等式可写为：<span
+class="math inline">\(x \frac{d}{dx} = D\)</span></p>
+<p>由等式 <span class="math inline">\(x\dfrac{d}{dx} =
+D\)</span>，可推出对任意正整数 <span
+class="math inline">\(k\)</span>：<br />
+<span class="math display">\[x^k \cdot y^{(k)}(x) =
+D(D-1)(D-2)\cdots(D-k+1) \cdot Y(t)\]</span></p>
+<blockquote>
+<p>证明（使用数学归纳法证明）：<br />
+归纳奠基：<span class="math inline">\(k=1\)</span> 时，<br />
+<span class="math display">\[x \cdot y&#39;(x) = D\,Y(t)\]</span><br />
+由 <span class="math inline">\(xy&#39;=x\cdot \dfrac{dy}{dx} =
+\dfrac{dy}{d\ln {x} } = \dfrac{dy}{dt}\)</span>，则成立。<br />
+归纳递推：假设对某个正整数 <span
+class="math inline">\(k\)</span>，有<br />
+<span class="math display">\[x^k \cdot y^{(k)}(x) =
+P_k(D)\,Y(t)\]</span><br />
+其中 <span class="math inline">\(P_k(D) =
+D(D-1)(D-2)\cdots(D-k+1)\)</span>。<br />
+目标：证明 <span class="math inline">\(k+1\)</span> 时也成立。<br />
+对等式 <span class="math inline">\(x^k y^{(k)}(x) =
+P_k(D)\,Y(t)\)</span> 两边关于 <span class="math inline">\(x\)</span>
+求导。<br />
+左边对 <span class="math inline">\(x\)</span> 求导：<br />
+<span class="math display">\[\frac{d}{dx}\left[x^k y^{(k)}(x)\right] = k
+x^{k-1} y^{(k)}(x) + x^k y^{(k+1)}(x) \tag{1}\]</span><br />
+右边对 <span class="math inline">\(x\)</span> 求导：由于 <span
+class="math inline">\(t = \ln x\)</span>，<span
+class="math inline">\(\dfrac{dt}{dx} = \dfrac{1}{x}\)</span>，而右边是
+<span class="math inline">\(t\)</span> 的函数，由链式法则 <span
+class="math inline">\(\dfrac{d}{dx} = \dfrac{1}{x}\dfrac{d}{dt} =
+\dfrac{1}{x}D\)</span>，故<br />
+<span class="math display">\[\frac{d}{dx}\left[P_k(D)\,Y(t)\right] =
+\frac{1}{x} \cdot D\left[P_k(D)\,Y(t)\right] = \frac{1}{x} \cdot D
+P_k(D)\,Y(t) \tag{2}\]</span><br />
+由 (1) = (2) 得：<br />
+<span class="math display">\[k x^{k-1} y^{(k)}(x) + x^k y^{(k+1)}(x) =
+\frac{1}{x} \cdot D P_k(D)\,Y(t)\]</span><br />
+两边乘以 <span class="math inline">\(x\)</span>：<br />
+<span class="math display">\[k x^k y^{(k)}(x) + x^{k+1} y^{(k+1)}(x) = D
+P_k(D)\,Y(t)\]</span><br />
+将第一项移到右边：<br />
+<span class="math display">\[x^{k+1} y^{(k+1)}(x) = D P_k(D)\,Y(t) - k
+x^k y^{(k)}(x) \tag{3}\]</span><br />
+利用归纳假设 <span class="math inline">\(x^k y^{(k)}(x) =
+P_k(D)\,Y(t)\)</span> 替换 (3) 中的 <span class="math inline">\(x^k
+y^{(k)}(x)\)</span>：<br />
+<span class="math display">\[x^{k+1} y^{(k+1)}(x) = D P_k(D)\,Y(t) - k
+P_k(D)\,Y(t)\]</span><br />
+提取公因子 <span class="math inline">\(P_k(D)Y(t)\)</span>：<br />
+<span class="math display">\[x^{k+1} y^{(k+1)}(x) = (D - k)
+P_k(D)\,Y(t)\]</span><br />
+而<br />
+<span class="math display">\[(D - k) P_k(D) = (D - k) \cdot
+D(D-1)\cdots(D-k+1)\]</span><br />
+将因子 <span class="math inline">\((D-k)\)</span> 放到连乘的最后：<br />
+<span class="math display">\[(D - k) P_k(D) =
+D(D-1)\cdots(D-k+1)(D-k)\]</span><br />
+这是 <span class="math inline">\(P_{k+1}(D) =
+D(D-1)\cdots(D-k+1)(D-k)\)</span>。<br />
+因此：<br />
+<span class="math display">\[x^{k+1} y^{(k+1)}(x) =
+P_{k+1}(D)\,Y(t)\]</span><br />
+即 <span class="math inline">\(k+1\)</span> 时也成立。<br />
+由数学归纳法，<span class="math inline">\(x^k \cdot y^{(k)}(x) =
+D(D-1)(D-2)\cdots(D-k+1) \cdot Y(t)\)</span> 对所有正整数 <span
+class="math inline">\(k\)</span> 成立。</p>
+</blockquote>
+<blockquote>
+<p><strong>封装了什么？</strong><br />
+每次遇到欧拉方程，我们都要重复“令 <span
+class="math inline">\(x=e^t\)</span>，然后用链式法则展开 <span
+class="math inline">\(y&#39;\)</span>，<span
+class="math inline">\(y&#39;&#39;\)</span>，<span
+class="math inline">\(\cdots\)</span>”这一套操作。<br />
+把 <span class="math inline">\(xy&#39;\)</span> 封装成算子 <span
+class="math inline">\(D\)</span>，然后把链式法则求 <span
+class="math inline">\(xy&#39;\)</span>，<span
+class="math inline">\(x^2y&#39;&#39;\)</span>
+表达式封装成一个连乘形式的算子公式</p>
+</blockquote>
+<blockquote>
+<p>例：<span class="math inline">\(x^2 y&#39;&#39;(x) - 2x y&#39;(x) +
+2y(x) = x^3\)</span>。<br />
+令 <span class="math inline">\(t = \ln x\)</span>，把 <span
+class="math inline">\(y(x)\)</span> 改写成以 <span
+class="math inline">\(t\)</span> 为自变量的函数 <span
+class="math inline">\(Y(t)\)</span>，<span class="math inline">\(D =
+d/dt\)</span>。<br />
+由连乘算子：</p>
+<ul>
+<li><span class="math inline">\(x^2 y&#39;&#39;(x) = D(D-1)Y(t) = (D^2 -
+D)Y(t)\)</span></li>
+<li><span class="math inline">\(x y&#39;(x) = D Y(t)\)</span><br />
+代入得：<br />
+<span class="math display">\[(D^2 - D)Y(t) - 2D Y(t) + 2Y(t) =
+e^{3t}\]</span><br />
+<span class="math display">\[(D^2 - 3D + 2)Y(t) = e^{3t}\]</span><br />
+由 <span class="math inline">\(P(D) = D^2 - 3D + 2\)</span>，<span
+class="math inline">\(\lambda = 3\)</span>，<span
+class="math inline">\(P(3) = 9 - 9 + 2 = 2 \neq 0\)</span>：<br />
+<span class="math display">\[y_p(t) = \frac{1}{2} e^{3t}\]</span><br />
+齐次通解 <span class="math inline">\(y_h(t) = C_1 e^t + C_2
+e^{2t}\)</span>。<br />
+故 <span class="math inline">\(Y(t) = C_1 e^t + C_2 e^{2t} +
+\dfrac{1}{2} e^{3t}\)</span>。<br />
+代回 <span class="math inline">\(t = \ln x\)</span>：<br />
+<span class="math display">\[y(x) = C_1 x + C_2 x^2 + \frac{1}{2}
+x^3\]</span></li>
+</ul>
+</blockquote>
+<blockquote>
+<p>注意：前面默认 <span class="math inline">\(x&gt;0\)</span>，当 <span
+class="math inline">\(x&lt;0\)</span> 时，则 <span
+class="math inline">\(-x&gt;0\)</span>，<span
+class="math inline">\(t=\ln (-x)\)</span>，其实就是 <span
+class="math inline">\(t=\ln \lvert x \rvert\)</span><br />
+如果是欧拉方程的变体，只要令 <span class="math inline">\(t=\ln \lvert
+ax+b \rvert\)</span>，然后就得到 <span
+class="math inline">\((ax+b)y&#39;=aD\)</span>，<span
+class="math inline">\((ax+b)^k \cdot y^{(k)}(x) = a^k
+D(D-1)(D-2)\cdots(D-k+1) \cdot Y(t)\)</span></p>
+</blockquote>
+<h2 id="工具">工具</h2>
+<h2 id="课后习题">课后习题</h2>
 </body>
 </html>
